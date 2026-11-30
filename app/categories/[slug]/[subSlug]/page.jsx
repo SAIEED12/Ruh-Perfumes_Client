@@ -78,16 +78,16 @@ const SubcategoryPage = async ({ params, searchParams }) => {
 
   return (
     <main className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      <nav aria-label="Breadcrumb" className="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-smoke">
+      <nav aria-label="Breadcrumb" className="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-slate">
         <ol className="flex flex-wrap items-center gap-2">
           <li>
-            <Link href="/" className="text-ink no-underline hover:text-brand">
+            <Link href="/" className="text-navy no-underline hover:text-brand">
               Home
             </Link>
           </li>
           <li aria-hidden="true">/</li>
           <li>
-            <Link href="/categories" className="text-ink no-underline hover:text-brand">
+            <Link href="/categories" className="text-navy no-underline hover:text-brand">
               Categories
             </Link>
           </li>
@@ -95,7 +95,7 @@ const SubcategoryPage = async ({ params, searchParams }) => {
           <li>
             <Link
               href={categoryHref(parent)}
-              className="text-ink no-underline hover:text-brand"
+              className="text-navy no-underline hover:text-brand"
             >
               {parent.name}
             </Link>
@@ -107,17 +107,17 @@ const SubcategoryPage = async ({ params, searchParams }) => {
         </ol>
       </nav>
 
-      <h1 className="font-serif text-3xl font-semibold text-ink sm:text-4xl">
+      <h1 className="font-serif text-3xl font-semibold text-navy sm:text-4xl">
         {sub.name}
       </h1>
-      <p className="mt-2 text-sm text-smoke">
+      <p className="mt-2 text-sm text-slate">
         {total} {total === 1 ? "product" : "products"} in {parent.name} ·{" "}
         {sub.name}
       </p>
 
       {subcategories.length > 0 ? (
         <div className="mt-8">
-          <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-ink">
+          <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-navy">
             Browse in {parent.name}
           </h2>
           <SubcategoryChips

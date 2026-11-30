@@ -93,10 +93,10 @@ export default async function CustomerDashboardHome() {
       {/* Page heading */}
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="text-xs font-semibold tracking-[0.15em] text-brand uppercase">
+          <p className="text-xs font-semibold tracking-[0.15em] text-teal uppercase">
             My account
           </p>
-          <h2 className="mt-1 font-serif text-2xl text-ink md:text-3xl">
+          <h2 className="mt-1 font-serif text-2xl text-navy md:text-3xl">
             Welcome back{session.user.name ? `, ${session.user.name}` : ""}.
           </h2>
         </div>
@@ -109,7 +109,7 @@ export default async function CustomerDashboardHome() {
           </Link>
           <Link
             href="/dashboard/customer/orders"
-            className="rounded-full border border-ink px-4 py-2 text-xs font-semibold tracking-[0.12em] text-ink no-underline transition-colors hover:bg-[#1A1A1A] hover:text-white"
+            className="rounded-full border border-ink px-4 py-2 text-xs font-semibold tracking-[0.12em] text-navy no-underline transition-colors hover:bg-navy hover:text-white"
           >
             TRACK ORDER
           </Link>
@@ -134,14 +134,14 @@ export default async function CustomerDashboardHome() {
         {stats.map((stat) => {
           const Icon = stat.icon;
           const card = (
-            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-sm shadow-black/5">
+            <div className="rounded-2xl border border-line bg-white p-5 shadow-sm shadow-black/5">
               <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand text-white">
                 <Icon size={18} strokeWidth={1.75} />
               </span>
-              <p className="mt-4 font-serif text-3xl text-[#1A1A1A]">
+              <p className="mt-4 font-serif text-3xl text-navy">
                 {stat.value}
               </p>
-              <p className="mt-1 text-sm text-[#525252]">
+              <p className="mt-1 text-sm text-slate">
                 {stat.label}
               </p>
             </div>
@@ -163,15 +163,15 @@ export default async function CustomerDashboardHome() {
       {/* My recent orders — full width */}
       <section
         aria-label="My recent orders"
-        className="w-full overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white shadow-sm shadow-black/5"
+        className="w-full overflow-hidden sheet"
       >
-        <div className="flex items-center justify-between border-b border-[#E5E5E5] px-5 py-4">
-          <h3 className="font-serif text-lg text-[#1A1A1A]">
+        <div className="flex items-center justify-between border-b border-line px-5 py-4">
+          <h3 className="font-serif text-lg text-navy">
             My recent orders
           </h3>
           <Link
             href="/dashboard/customer/orders"
-            className="text-xs font-semibold tracking-[0.12em] text-brand no-underline hover:underline"
+            className="text-xs font-semibold tracking-[0.12em] text-teal no-underline hover:underline"
           >
             VIEW ALL
           </Link>
@@ -179,7 +179,7 @@ export default async function CustomerDashboardHome() {
         <div className="overflow-x-auto">
           <table className="w-full min-w-[560px] text-left text-sm">
             <thead>
-              <tr className="text-xs tracking-[0.1em] text-[#8A8A8A] uppercase">
+              <tr className="text-xs tracking-[0.1em] text-fog uppercase">
                 <th className="px-5 py-3 font-semibold">Order</th>
                 <th className="px-5 py-3 font-semibold">Date</th>
                 <th className="px-5 py-3 font-semibold">Total</th>
@@ -192,15 +192,15 @@ export default async function CustomerDashboardHome() {
                 return (
                   <tr
                     key={id}
-                    className="border-t border-[#E5E5E5] transition-colors hover:bg-[#FAFAFA]"
+                    className="border-t border-line transition-colors hover:bg-canvas"
                   >
-                    <td className="px-5 py-3 font-semibold text-[#1A1A1A]">
+                    <td className="px-5 py-3 font-semibold text-navy">
                       #{id.slice(-6).toUpperCase()}
                     </td>
-                    <td className="px-5 py-3 text-[#525252]">
+                    <td className="px-5 py-3 text-slate">
                       {formatDate(order.createdAt)}
                     </td>
-                    <td className="px-5 py-3 font-medium text-[#1A1A1A]">
+                    <td className="px-5 py-3 font-medium text-navy">
                       ৳{Number(order.totalAmount ?? 0).toLocaleString()}
                     </td>
                     <td className="px-5 py-3">
@@ -216,11 +216,11 @@ export default async function CustomerDashboardHome() {
             </tbody>
           </table>
           {recentOrders.length === 0 ? (
-            <p className="px-5 py-8 text-center text-sm text-[#525252]">
+            <p className="px-5 py-8 text-center text-sm text-slate">
               You haven&apos;t placed any orders yet.{" "}
               <Link
                 href="/products"
-                className="font-semibold text-brand no-underline hover:underline"
+                className="font-semibold text-teal no-underline hover:underline"
               >
                 Start shopping
               </Link>

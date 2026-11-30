@@ -35,7 +35,7 @@ export function ReviewItem({ review }) {
         </span>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="truncate text-sm font-semibold text-ink">{name}</p>
+            <p className="truncate text-sm font-semibold text-navy">{name}</p>
             <time
               dateTime={review?.createdAt ?? undefined}
               className="text-xs text-fog"
@@ -50,7 +50,7 @@ export function ReviewItem({ review }) {
             ) : null}
           </div>
           {review?.comment ? (
-            <p className="mt-3 text-sm leading-relaxed whitespace-pre-line text-smoke">
+            <p className="mt-3 text-sm leading-relaxed whitespace-pre-line text-slate">
               {review.comment}
             </p>
           ) : null}

@@ -8,8 +8,8 @@ import { formatSizesInput } from "@/lib/product-sizes";
 export const MAX_IMAGES = 4;
 
 const inputClassName =
-  "w-full rounded-xl border border-[#E5E5E5] bg-white px-4 py-3 text-sm text-[#1A1A1A] placeholder:text-[#8A8A8A] outline-none focus:border-brand focus:ring-2 focus:ring-brand/20";
-const labelClassName = "text-sm font-medium text-[#1A1A1A]";
+  "w-full rounded-xl border border-line bg-white px-4 py-3 text-sm text-navy placeholder:text-fog outline-none focus:border-brand focus:ring-2 focus:ring-brand/20";
+const labelClassName = "text-sm font-medium text-navy";
 
 const fileKey = (f) => `${f.name}-${f.size}-${f.lastModified}`;
 
@@ -261,7 +261,7 @@ export function ProductForm({
           tabIndex={isFull ? -1 : 0}
           aria-disabled={isFull}
           onChange={handleImageChange}
-          className={`block w-full cursor-pointer rounded-xl border border-dashed border-line bg-white p-2 text-sm text-ink file:mr-3 file:cursor-pointer file:rounded-full file:border-0 file:bg-ink file:px-4 file:py-2 file:text-xs file:font-semibold file:tracking-widest file:text-white file:transition-colors hover:file:bg-brand ${
+          className={`block w-full cursor-pointer rounded-xl border border-dashed border-line bg-white p-2 text-sm text-navy file:mr-3 file:cursor-pointer file:rounded-full file:border-0 file:bg-ink file:px-4 file:py-2 file:text-xs file:font-semibold file:tracking-widest file:text-white file:transition-colors hover:file:bg-brand ${
             isFull ? "pointer-events-none opacity-60" : ""
           }`}
         />
@@ -377,7 +377,7 @@ export function ProductForm({
             value={selectedSubcategory}
             disabled={isPending || !selectedCategory || subcategories.length === 0}
             onChange={(event) => setSelectedSubcategory(event.target.value)}
-            className={`${inputClassName} disabled:cursor-not-allowed disabled:bg-[#F5F5F5] disabled:text-[#8A8A8A]`}
+            className={`${inputClassName} disabled:cursor-not-allowed disabled:bg-canvas disabled:text-fog`}
           >
             <option value="">
               {subcategories.length === 0 ? "No sub-categories" : "No sub-category"}
@@ -449,7 +449,7 @@ export function ProductForm({
       </p>
 
       {error && (
-        <p className="text-sm text-brand" role="alert">
+        <p className="text-sm text-teal" role="alert">
           {error}
         </p>
       )}

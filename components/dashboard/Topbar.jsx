@@ -35,7 +35,7 @@ export default function Topbar({ onMenuClick }) {
         type="button"
         onClick={onMenuClick}
         aria-label="Open menu"
-        className="cursor-pointer rounded-full p-2 text-ink transition-colors hover:bg-mist lg:hidden"
+        className="cursor-pointer rounded-full p-2 text-navy transition-colors hover:bg-mint lg:hidden"
       >
         <Menu size={20} />
       </button>
@@ -48,9 +48,9 @@ export default function Topbar({ onMenuClick }) {
         >
           <span>Dashboard</span>
           <ChevronRight size={12} />
-          <span className="font-medium text-ink">{title}</span>
+          <span className="font-medium text-navy">{title}</span>
         </nav>
-        <h1 className="truncate font-serif text-xl text-ink md:hidden">
+        <h1 className="truncate font-serif text-xl text-navy md:hidden">
           {title}
         </h1>
       </div>

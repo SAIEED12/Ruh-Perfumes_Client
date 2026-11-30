@@ -2,13 +2,20 @@ import Link from "next/link";
 import Image from "next/image";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { Package, ShoppingBag, Users, Wallet } from "lucide-react";
+import {
+  AlertTriangle,
+  CheckCircle2,
+  Package,
+  ShoppingBag,
+  Users,
+  Wallet,
+} from "lucide-react";
 import { auth } from "@/lib/auth";
 import { getOrders } from "@/lib/actions/orders";
 import { getProducts } from "@/lib/actions/products";
 import { getCustomers } from "@/lib/actions/users";
 import { ORDER_STATUSES } from "@/lib/order-statuses";
-import { OrdersStatusChart } from "@/components/dashboard/OrdersStatusChart";
+import { OrdersByMonthChart } from "@/components/dashboard/OrdersByMonthChart";
 
 export const metadata = {
   title: "Overview | Admin Dashboard",
@@ -23,6 +30,8 @@ const statusStyles = {
   cancelled: "bg-red-100 text-red-800",
 };
 
+const MONTH_WINDOW = 8;
+
 const formatDate = (value) => {
   if (!value) return "—";
   const d = new Date(value);
@@ -32,6 +41,9 @@ const formatDate = (value) => {
     month: "short",
   });
 };
+
+const monthKey = (date) =>
+  `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`;
 
 export default async function AdminDashboardHome() {
   const session = await auth.api.getSession({
@@ -75,6 +87,9 @@ export default async function AdminDashboardHome() {
   const pendingCount = orders.filter(
     (order) => order.orderStatus === "pending"
   ).length;
+  const deliveredCount = orders.filter(
+    (order) => order.orderStatus === "delivered"
+  ).length;
 
   const stats = [
     {
@@ -82,6 +97,7 @@ export default async function AdminDashboardHome() {
       value: `৳${revenue.toLocaleString()}`,
       icon: Wallet,
       note: "delivered orders",
+      featured: true,
     },
     {
       label: "Orders",
@@ -111,6 +127,22 @@ export default async function AdminDashboardHome() {
     status,
     count: orders.filter((order) => order.orderStatus === status).length,
   }));
+
+  // Orders per month, oldest to newest — the deck's "collection year" bars.
+  const monthlyOrders = Array.from({ length: MONTH_WINDOW }, (_, index) => {
+    const d = new Date();
+    d.setDate(1);
+    d.setMonth(d.getMonth() - (MONTH_WINDOW - 1 - index));
+    const key = monthKey(d);
+    return {
+      key,
+      month: d.toLocaleDateString("en-GB", { month: "short" }),
+      orders: orders.filter((order) => {
+        const created = new Date(order.createdAt);
+        return !Number.isNaN(created.getTime()) && monthKey(created) === key;
+      }).length,
+    };
+  });
 
   const LOW_STOCK = 3;
 
@@ -156,45 +188,52 @@ export default async function AdminDashboardHome() {
     .sort((a, b) => Number(a.stock) - Number(b.stock))
     .slice(0, 5);
 
+  const deliveredShare =
+    orders.length > 0 ? Math.round((deliveredCount / orders.length) * 100) : 0;
+  const hasPending = pendingCount > 0;
+
   return (
     <div className="space-y-6">
-      {/* Page heading */}
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <p className="text-xs font-semibold tracking-[0.15em] text-brand uppercase">
-            Welcome back — {session.user.name}
-          </p>
-          <h2 className="mt-1 font-serif text-2xl text-ink md:text-3xl">
-            Here&apos;s what&apos;s happening today.
-          </h2>
-        </div>
-        <div className="flex gap-2 md:hidden">
-          <Link
-            href="/dashboard/admin/products"
-            className="rounded-full border border-ink px-4 py-2 text-xs font-semibold tracking-[0.12em] text-ink no-underline transition-colors hover:bg-ink hover:text-white"
-          >
-            VIEW PRODUCTS
-          </Link>
-          <Link
-            href="/dashboard/admin/orders"
-            className="rounded-full bg-brand px-4 py-2 text-xs font-semibold tracking-[0.12em] text-white no-underline transition-colors hover:bg-brand-dark"
-          >
-            VIEW ORDERS
-          </Link>
-        </div>
+      {/* Deck-style page header */}
+      <div>
+        <p className="eyebrow">Overview · Store pulse</p>
+        <h2 className="mt-3 font-serif text-3xl leading-tight text-navy md:text-4xl">
+          Here&apos;s what&apos;s happening today.
+        </h2>
+        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate">
+          {orders.length} orders recorded across {products.length} fragrances —{" "}
+          {deliveredCount} delivered ({deliveredShare}% of all orders) and{" "}
+          {pendingCount} still awaiting confirmation. Collection volume and
+          status shape what needs attention next.
+        </p>
+      </div>
+
+      <div className="flex gap-2 md:hidden">
+        <Link
+          href="/dashboard/admin/products"
+          className="rounded-full border border-navy px-4 py-2 text-xs font-semibold tracking-[0.12em] text-navy no-underline transition-colors hover:bg-navy hover:text-white"
+        >
+          VIEW PRODUCTS
+        </Link>
+        <Link
+          href="/dashboard/admin/orders"
+          className="rounded-full bg-navy px-4 py-2 text-xs font-semibold tracking-[0.12em] text-white no-underline transition-colors hover:bg-teal"
+        >
+          VIEW ORDERS
+        </Link>
       </div>
 
       {loadErrors.length > 0 ? (
         <p
           role="alert"
-          className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700"
+          className="rounded-xl bg-mint px-4 py-3 text-sm text-navy"
         >
           Couldn&apos;t load {loadErrors.join(", ")}. Showing available data —
           please refresh to try again.
         </p>
       ) : null}
 
-      {/* Stat cards */}
+      {/* Stat tiles */}
       <section
         aria-label="Store statistics"
         className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4"
@@ -204,42 +243,141 @@ export default async function AdminDashboardHome() {
           return (
             <div
               key={stat.label}
-              className="rounded-2xl border border-line bg-white p-5 shadow-sm shadow-black/5"
+              className={
+                stat.featured
+                  ? "rounded-xl bg-navy p-5 text-white shadow-sm shadow-navy/10"
+                  : "sheet p-5"
+              }
             >
               <div className="flex items-center justify-between">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand text-white">
+                <span
+                  className={`flex h-10 w-10 items-center justify-center rounded-full ${
+                    stat.featured ? "bg-teal text-white" : "bg-mint text-teal"
+                  }`}
+                >
                   <Icon size={18} strokeWidth={1.75} />
                 </span>
+                <span
+                  className={`text-[10px] font-semibold tracking-[0.18em] uppercase ${
+                    stat.featured ? "text-teal" : "text-fog"
+                  }`}
+                >
+                  {stat.label}
+                </span>
               </div>
-              <p className="mt-4 font-serif text-3xl text-ink">{stat.value}</p>
-              <p className="mt-1 text-sm text-fog">
-                {stat.label}
+              <p className="mt-4 font-serif text-3xl tabular-nums">{stat.value}</p>
+              <p
+                className={`mt-1 text-xs ${
+                  stat.featured ? "text-white/60" : "text-fog"
+                }`}
+              >
+                {stat.note}
               </p>
             </div>
           );
         })}
       </section>
 
-      {/* Orders by status chart */}
-      <OrdersStatusChart data={ordersByStatus} />
+      {/* Chart + breakdown — the slide's two-column data panel */}
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.4fr_1fr]">
+        <OrdersByMonthChart data={monthlyOrders} />
+
+        <section aria-label="Order breakdown" className="sheet p-5">
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <h3 className="font-serif text-xl text-navy">Order breakdown</h3>
+              <p className="mt-1 text-xs text-fog">Live counts from the catalog</p>
+            </div>
+          </div>
+
+          <div className="mt-5 space-y-5">
+            <div>
+              <p className="mb-2 text-[11px] font-semibold tracking-[0.16em] text-teal uppercase">
+                By status
+              </p>
+              <table className="data-table">
+                <thead>
+                  <tr>
+                    <th>Status</th>
+                    <th className="text-right">Orders</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {ordersByStatus.map((row) => (
+                    <tr key={row.status}>
+                      <td className="capitalize">{row.status}</td>
+                      <td className="text-right font-semibold text-navy">
+                        {row.count}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <div>
+              <p className="mb-2 text-[11px] font-semibold tracking-[0.16em] text-teal uppercase">
+                Fulfilment
+              </p>
+              <table className="data-table">
+                <thead>
+                  <tr>
+                    <th>Metric</th>
+                    <th className="text-right">Value</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Delivered share</td>
+                    <td className="text-right font-semibold text-navy">
+                      {deliveredShare}%
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Products listed</td>
+                    <td className="text-right font-semibold text-navy">
+                      {products.length}
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Customers registered</td>
+                    <td className="text-right font-semibold text-navy">
+                      {customers.length}
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      {/* Navy insight bar */}
+      <div className="insight-bar">
+        <span className="insight-bar__icon">
+          {hasPending ? <AlertTriangle size={18} /> : <CheckCircle2 size={18} />}
+        </span>
+        <p className="text-sm leading-relaxed">
+          {hasPending
+            ? `${pendingCount} order${pendingCount === 1 ? " is" : "s are"} still pending — confirm the queue before dispatching.`
+            : "No orders are waiting — every confirmed order is on its way."}
+        </p>
+      </div>
 
       {/* Top products + low stock */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <section
-          aria-label="Top products"
-          className="w-full overflow-hidden rounded-2xl border border-line bg-white shadow-sm shadow-black/5"
-        >
+        <section aria-label="Top products" className="sheet overflow-hidden">
           <div className="flex items-center justify-between border-b border-line px-5 py-4">
-            <h3 className="font-serif text-lg text-ink">Top products</h3>
+            <h3 className="font-serif text-lg text-navy">Top products</h3>
             <Link
               href="/dashboard/admin/products"
-              className="text-xs font-semibold tracking-[0.12em] text-brand no-underline hover:underline"
+              className="text-xs font-semibold tracking-[0.12em] text-teal no-underline hover:underline"
             >
               VIEW ALL
             </Link>
           </div>
           {topProducts.length === 0 ? (
-            <p className="px-5 py-8 text-center text-sm text-smoke">
+            <p className="px-5 py-8 text-center text-sm text-fog">
               No sales yet.
             </p>
           ) : (
@@ -247,13 +385,13 @@ export default async function AdminDashboardHome() {
               {topProducts.map((item, index) => (
                 <li
                   key={item.productId}
-                  className="flex items-center gap-3 px-5 py-3 transition-colors hover:bg-mist"
+                  className="flex items-center gap-3 px-5 py-3 transition-colors hover:bg-mint-soft"
                 >
                   <span className="w-5 shrink-0 font-serif text-lg text-fog">
                     {index + 1}
                   </span>
                   {item.image ? (
-                    <span className="relative block h-10 w-10 shrink-0 overflow-hidden rounded-lg bg-mist">
+                    <span className="relative block h-10 w-10 shrink-0 overflow-hidden rounded-lg bg-mint">
                       <Image
                         src={item.image}
                         alt={item.title}
@@ -265,14 +403,14 @@ export default async function AdminDashboardHome() {
                     </span>
                   ) : null}
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-sm font-semibold text-ink">
+                    <span className="block truncate text-sm font-semibold text-navy">
                       {item.title}
                     </span>
                     <span className="block text-xs text-fog">
                       {item.units} sold
                     </span>
                   </span>
-                  <span className="shrink-0 text-sm font-semibold tabular-nums text-ink">
+                  <span className="shrink-0 text-sm font-semibold tabular-nums text-navy">
                     ৳{Number(item.revenue).toLocaleString()}
                   </span>
                 </li>
@@ -281,21 +419,18 @@ export default async function AdminDashboardHome() {
           )}
         </section>
 
-        <section
-          aria-label="Low stock alerts"
-          className="w-full overflow-hidden rounded-2xl border border-line bg-white shadow-sm shadow-black/5"
-        >
+        <section aria-label="Low stock alerts" className="sheet overflow-hidden">
           <div className="flex items-center justify-between border-b border-line px-5 py-4">
-            <h3 className="font-serif text-lg text-ink">Low stock</h3>
+            <h3 className="font-serif text-lg text-navy">Low stock</h3>
             <Link
               href="/dashboard/admin/products"
-              className="text-xs font-semibold tracking-[0.12em] text-brand no-underline hover:underline"
+              className="text-xs font-semibold tracking-[0.12em] text-teal no-underline hover:underline"
             >
               MANAGE
             </Link>
           </div>
           {lowStockProducts.length === 0 ? (
-            <p className="px-5 py-8 text-center text-sm text-smoke">
+            <p className="px-5 py-8 text-center text-sm text-fog">
               All products sufficiently stocked.
             </p>
           ) : (
@@ -306,9 +441,9 @@ export default async function AdminDashboardHome() {
                 return (
                   <li
                     key={id}
-                    className="flex items-center gap-3 px-5 py-3 transition-colors hover:bg-mist"
+                    className="flex items-center gap-3 px-5 py-3 transition-colors hover:bg-mint-soft"
                   >
-                    <span className="min-w-0 flex-1 truncate text-sm font-semibold text-ink">
+                    <span className="min-w-0 flex-1 truncate text-sm font-semibold text-navy">
                       {product.name}
                     </span>
                     <span
@@ -329,51 +464,41 @@ export default async function AdminDashboardHome() {
       </div>
 
       {/* Recent orders */}
-      <section
-        aria-label="Recent orders"
-        className="w-full overflow-hidden rounded-2xl border border-line bg-white shadow-sm shadow-black/5"
-      >
+      <section aria-label="Recent orders" className="sheet overflow-hidden">
         <div className="flex items-center justify-between border-b border-line px-5 py-4">
-          <h3 className="font-serif text-lg text-ink">Recent orders</h3>
+          <h3 className="font-serif text-lg text-navy">Recent orders</h3>
           <Link
             href="/dashboard/admin/orders"
-            className="text-xs font-semibold tracking-[0.12em] text-brand no-underline hover:underline"
+            className="text-xs font-semibold tracking-[0.12em] text-teal no-underline hover:underline"
           >
             VIEW ALL
           </Link>
         </div>
         <div className="overflow-x-auto">
-          <table className="w-full min-w-140 text-left text-sm">
+          <table className="data-table min-w-140">
             <thead>
-              <tr className="text-xs tracking-widest text-fog uppercase">
-                <th className="px-5 py-3 font-semibold">Order</th>
-                <th className="px-5 py-3 font-semibold">Customer</th>
-                <th className="px-5 py-3 font-semibold">Date</th>
-                <th className="px-5 py-3 font-semibold">Total</th>
-                <th className="px-5 py-3 font-semibold">Status</th>
+              <tr>
+                <th>Order</th>
+                <th>Customer</th>
+                <th>Date</th>
+                <th className="text-right">Total</th>
+                <th>Status</th>
               </tr>
             </thead>
             <tbody>
               {recentOrders.map((order) => {
                 const id = String(order._id);
                 return (
-                  <tr
-                    key={id}
-                    className="border-t border-line transition-colors hover:bg-mist"
-                  >
-                    <td className="px-5 py-3 font-semibold text-ink">
+                  <tr key={id}>
+                    <td className="font-semibold text-navy">
                       #{id.slice(-6).toUpperCase()}
                     </td>
-                    <td className="px-5 py-3 text-ink">
-                      {order.customer?.name ?? "—"}
-                    </td>
-                    <td className="px-5 py-3 text-fog">
-                      {formatDate(order.createdAt)}
-                    </td>
-                    <td className="px-5 py-3 font-medium text-ink">
+                    <td>{order.customer?.name ?? "—"}</td>
+                    <td className="text-fog">{formatDate(order.createdAt)}</td>
+                    <td className="text-right font-semibold text-navy">
                       ৳{Number(order.totalAmount ?? 0).toLocaleString()}
                     </td>
-                    <td className="px-5 py-3">
+                    <td>
                       <span
                         className={`rounded-full px-2.5 py-1 text-xs font-semibold ${statusStyles[order.orderStatus] ?? statusStyles.pending}`}
                       >
@@ -386,7 +511,7 @@ export default async function AdminDashboardHome() {
             </tbody>
           </table>
           {recentOrders.length === 0 ? (
-            <p className="px-5 py-8 text-center text-sm text-smoke">
+            <p className="px-5 py-8 text-center text-sm text-fog">
               No orders yet.
             </p>
           ) : null}

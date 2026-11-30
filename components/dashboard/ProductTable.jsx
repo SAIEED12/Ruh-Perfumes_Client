@@ -10,7 +10,7 @@ import { UpdateProductModal } from "./UpdateProductModal";
 import { productHref } from "@/lib/product-url";
 
 const iconButtonClassName =
-  "inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-[#525252] transition-colors outline-none hover:bg-brand-soft hover:text-brand focus-visible:ring-2 focus-visible:ring-brand/40";
+  "inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-slate transition-colors outline-none hover:bg-brand-soft hover:text-teal focus-visible:ring-2 focus-visible:ring-brand/40";
 
 const getPageItems = (page, totalPages) => {
   if (totalPages <= 7) {
@@ -58,7 +58,7 @@ export function ProductTable({ products, total = 0, page = 1, limit = 20, totalP
   return (
     <>
       {safeTotal > 0 ? (
-        <p className="mb-3 text-sm text-brand font-semibold">
+        <p className="mb-3 text-sm text-teal font-semibold">
           Showing {start}–{end} of {safeTotal} products
         </p>
       ) : null}
@@ -116,7 +116,7 @@ export function ProductTable({ products, total = 0, page = 1, limit = 20, totalP
                           onClick={() => setDeletingProduct(product)}
                           aria-label={`Delete ${product.name}`}
                           title="Delete"
-                          className={`${iconButtonClassName} hover:bg-red-50 hover:text-brand`}
+                          className={`${iconButtonClassName} hover:bg-red-50 hover:text-teal`}
                         >
                           <Trash2 size={16} strokeWidth={1.75} />
                         </button>

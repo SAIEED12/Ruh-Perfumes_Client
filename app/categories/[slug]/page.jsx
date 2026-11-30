@@ -65,16 +65,16 @@ const CategoryPage = async ({ params, searchParams }) => {
 
   return (
     <main className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      <nav aria-label="Breadcrumb" className="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-smoke">
+      <nav aria-label="Breadcrumb" className="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-slate">
         <ol className="flex flex-wrap items-center gap-2">
           <li>
-            <Link href="/" className="text-ink no-underline hover:text-brand">
+            <Link href="/" className="text-navy no-underline hover:text-brand">
               Home
             </Link>
           </li>
           <li aria-hidden="true">/</li>
           <li>
-            <Link href="/categories" className="text-ink no-underline hover:text-brand">
+            <Link href="/categories" className="text-navy no-underline hover:text-brand">
               Categories
             </Link>
           </li>
@@ -85,14 +85,14 @@ const CategoryPage = async ({ params, searchParams }) => {
         </ol>
       </nav>
 
-      <h1 className="font-serif text-3xl text-ink sm:text-4xl">{parent.name}</h1>
-      <p className="mt-2 text-sm text-smoke">
+      <h1 className="font-serif text-3xl text-navy sm:text-4xl">{parent.name}</h1>
+      <p className="mt-2 text-sm text-slate">
         {total} {total === 1 ? "product" : "products"}
       </p>
 
       {parent.subcategories?.length > 0 ? (
         <div className="mt-8">
-          <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-ink">
+          <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-navy">
             Sub-categories
           </h2>
           <SubcategoryChips parent={parent} className="mt-3" />
@@ -100,7 +100,7 @@ const CategoryPage = async ({ params, searchParams }) => {
       ) : null}
 
       <div className="mt-10">
-        <h2 className="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-ink">
+        <h2 className="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-navy">
           Products
         </h2>
         <ProductGrid

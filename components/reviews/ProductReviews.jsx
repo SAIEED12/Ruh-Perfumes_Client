@@ -71,7 +71,7 @@ export function ProductReviews({
       aria-labelledby="reviews-heading"
       className="mx-auto w-full max-w-7xl px-4 pb-16 sm:px-6 lg:px-8"
     >
-      <div className="rounded-3xl border border-sand-line bg-sand-soft p-5 sm:p-8">
+      <div className="rounded-3xl border border-sand-line bg-canvas p-5 sm:p-8">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <p className="text-[11px] font-semibold tracking-[0.18em] text-brand uppercase">
@@ -79,12 +79,12 @@ export function ProductReviews({
             </p>
             <h2
               id="reviews-heading"
-              className="mt-1 font-serif text-2xl font-semibold text-ink"
+              className="mt-1 font-serif text-2xl font-semibold text-navy"
             >
               What customers say
             </h2>
           </div>
-          <span className="rounded-full border border-sand-line bg-white px-3 py-1.5 text-xs font-medium text-smoke">
+          <span className="rounded-full border border-sand-line bg-white px-3 py-1.5 text-xs font-medium text-slate">
             {total > 0
               ? `${total} review${total === 1 ? "" : "s"}`
               : "Be the first to review"}
@@ -106,10 +106,10 @@ export function ProductReviews({
         <div className="mt-8 flex flex-col gap-3">
           {reviews.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-sand-line bg-white px-6 py-10 text-center">
-              <p className="text-sm font-semibold text-ink">
+              <p className="text-sm font-semibold text-navy">
                 No reviews yet
               </p>
-              <p className="mt-1 text-xs text-smoke">
+              <p className="mt-1 text-xs text-slate">
                 {signedIn
                   ? "Be the first to rate this product."
                   : "Sign in to be the first to review this product."}
@@ -126,7 +126,7 @@ export function ProductReviews({
               type="button"
               onClick={handleLoadMore}
               disabled={isLoadingMore}
-              className="mx-auto mt-2 inline-flex cursor-pointer items-center justify-center rounded-full border border-sand-line bg-white px-5 py-2.5 text-xs font-semibold tracking-[0.12em] text-ink uppercase transition-colors hover:border-brand hover:text-brand disabled:cursor-wait disabled:opacity-60"
+              className="mx-auto mt-2 inline-flex cursor-pointer items-center justify-center rounded-full border border-sand-line bg-white px-5 py-2.5 text-xs font-semibold tracking-[0.12em] text-navy uppercase transition-colors hover:border-brand hover:text-brand disabled:cursor-wait disabled:opacity-60"
             >
               {isLoadingMore ? "Loading…" : "Show more reviews"}
             </button>

@@ -13,12 +13,12 @@ const socials = [
   { label: "WhatsApp", href: SOCIALS.whatsapp, path: "M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.4A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Z" },
 ];
 
-const linkClass = "text-sm text-blush/80 no-underline transition-colors hover:text-champagne";
+const linkClass = "text-[13px] text-muted no-underline transition-colors hover:text-gold-deep";
 
 function FooterColumn({ title, links }) {
   return (
     <div>
-      <h3 className="text-[11px] font-semibold tracking-[0.22em] text-champagne uppercase">{title}</h3>
+      <h3 className="text-[11px] font-semibold tracking-[0.16em] text-ink uppercase">{title}</h3>
       <ul className="mt-5 space-y-3">
         {links.map((link) => (
           <li key={link.label}>
@@ -35,16 +35,16 @@ export default function Footer() {
   if (pathname.includes("dashboard")) return null;
 
   return (
-    <footer className="w-full bg-bordeaux text-ivory">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.1fr]">
+    <footer className="w-full border-t border-line bg-cream">
+      <div className="mx-auto max-w-[1320px] px-4 py-14 sm:px-6 lg:px-8">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1.1fr]">
           <div>
-            <Logo inverse />
-            <p className="mt-5 max-w-sm font-serif text-xl leading-relaxed text-blush">
+            <Logo />
+            <p className="mt-5 max-w-xs font-serif text-lg leading-snug text-ink">
               {BRAND.tagline}
             </p>
-            <p className="font-bengali mt-1 text-sm text-champagne">{BRAND.taglineBn}</p>
-            <div className="mt-6 flex items-center gap-3">
+            <p className="font-bengali mt-1 text-xs text-gold-deep">{BRAND.taglineBn}</p>
+            <div className="mt-6 flex items-center gap-2">
               {socials.map((social) => (
                 <a
                   key={social.label}
@@ -52,9 +52,9 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${BRAND.name} on ${social.label}`}
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-champagne/40 text-champagne transition-colors hover:bg-champagne hover:text-bordeaux"
+                  className="flex h-8 w-8 items-center justify-center rounded-full border border-line text-muted transition-colors hover:border-ink hover:text-ink"
                 >
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path d={social.path} />
                   </svg>
                 </a>
@@ -75,43 +75,50 @@ export default function Footer() {
           />
 
           <FooterColumn
-            title="Assistance"
+            title="Help"
             links={[
-              { label: "Contact us", href: "/contact" },
               { label: "Shipping & delivery", href: "/shipping" },
-              { label: "Return policy", href: "/return-policy" },
-              { label: "About the house", href: "/about" },
+              { label: "Returns & refunds", href: "/return-policy" },
+              { label: "FAQs", href: "/about#faq" },
+              { label: "Size guide", href: "/products" },
+              { label: "Contact us", href: "/contact" },
+            ]}
+          />
+
+          <FooterColumn
+            title="Company"
+            links={[
+              { label: "About us", href: "/about" },
+              { label: "Our story", href: "/about#story" },
               { label: "Privacy", href: "/privacy" },
               { label: "Terms", href: "/terms" },
             ]}
           />
 
           <div>
-            <h3 className="text-[11px] font-semibold tracking-[0.22em] text-champagne uppercase">Visit us</h3>
-            <ul className="mt-5 space-y-4 text-sm text-blush/80">
-              <li className="flex items-start gap-3">
-                <Mail size={16} className="mt-0.5 shrink-0 text-champagne" />
-                <a href={`mailto:${CONTACT.email}`} className="no-underline transition-colors hover:text-champagne">{CONTACT.email}</a>
+            <h3 className="text-[11px] font-semibold tracking-[0.16em] text-ink uppercase">Contact</h3>
+            <ul className="mt-5 space-y-4 text-[13px] text-muted">
+              <li className="flex items-start gap-2.5">
+                <MapPin size={15} className="mt-0.5 shrink-0 text-gold-deep" />
+                <span>{CONTACT.addressLines.join(", ")}</span>
               </li>
-              <li className="flex items-start gap-3">
-                <Phone size={16} className="mt-0.5 shrink-0 text-champagne" />
-                <a href={CONTACT.phoneHref} className="no-underline transition-colors hover:text-champagne">{CONTACT.phoneDisplay}</a>
+              <li className="flex items-start gap-2.5">
+                <Phone size={15} className="mt-0.5 shrink-0 text-gold-deep" />
+                <a href={CONTACT.phoneHref} className="no-underline transition-colors hover:text-gold-deep">{CONTACT.phoneDisplay}</a>
               </li>
-              <li className="flex items-start gap-3">
-                <MapPin size={16} className="mt-0.5 shrink-0 text-champagne" />
-                <a href={CONTACT.mapsHref} target="_blank" rel="noopener noreferrer" className="no-underline transition-colors hover:text-champagne">
-                  {CONTACT.addressLines.join(", ")}
-                </a>
+              <li className="flex items-start gap-2.5">
+                <Mail size={15} className="mt-0.5 shrink-0 text-gold-deep" />
+                <a href={`mailto:${CONTACT.email}`} className="no-underline transition-colors hover:text-gold-deep">{CONTACT.email}</a>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="gold-rule mt-12 opacity-40" />
+        <div className="gold-rule mt-12 opacity-60" />
 
-        <div className="mt-6 flex flex-col gap-4 text-center text-xs text-blush/60 sm:flex-row sm:items-center sm:justify-between sm:text-left">
+        <div className="mt-6 flex flex-col gap-2 text-[11px] text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} {BRAND.name}. All rights reserved.</p>
-          <p className="font-bengali text-champagne/80">সুগন্ধের আত্মা — Dhaka, Bangladesh</p>
+          <p className="font-bengali text-gold-deep">সুগন্ধের আত্মা — Dhaka, Bangladesh</p>
         </div>
       </div>
     </footer>

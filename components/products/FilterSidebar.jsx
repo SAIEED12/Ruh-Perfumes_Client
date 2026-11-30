@@ -8,8 +8,8 @@ import { PriceFilter } from "./PriceFilter";
 import { useFilterNavigation } from "./FilterNavigationProvider";
 
 const FilterCard = ({ icon: Icon, title, children }) => (
-  <section className="overflow-hidden rounded-xl border border-sand-line bg-sand-soft">
-    <h3 className="flex items-center gap-2.5 border-b border-sand-line px-5 py-3.5 text-[13px] font-semibold tracking-[0.14em] text-ink uppercase">
+  <section className="overflow-hidden rounded-xl border border-sand-line bg-canvas">
+    <h3 className="flex items-center gap-2.5 border-b border-sand-line px-5 py-3.5 text-[13px] font-semibold tracking-[0.14em] text-navy uppercase">
       <Icon size={16} aria-hidden="true" className="shrink-0 text-brand" />
       {title}
     </h3>
@@ -51,7 +51,7 @@ const StockStatusRadioGroup = ({ inStock, onChange }) => {
               ) : null}
             </span>
             <span
-              className={`font-semibold ${checked ? "text-ink" : "text-smoke"}`}
+              className={`font-semibold ${checked ? "text-navy" : "text-slate"}`}
             >
               {option.label}
             </span>

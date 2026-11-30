@@ -9,7 +9,7 @@ import { toUserMessage } from "@/lib/error-message";
 const PAGE_SIZE = 50;
 
 const selectClassName =
-  "rounded-lg border border-[#E5E5E5] bg-white px-2.5 py-1.5 text-xs text-[#1A1A1A] outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 disabled:cursor-not-allowed disabled:bg-[#F5F5F5] disabled:text-[#8A8A8A]";
+  "rounded-lg border border-line bg-white px-2.5 py-1.5 text-xs text-navy outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 disabled:cursor-not-allowed disabled:bg-canvas disabled:text-fog";
 
 export function BulkCategoryAssign({ categories = [] }) {
   const router = useRouter();
@@ -104,11 +104,11 @@ export function BulkCategoryAssign({ categories = [] }) {
     <section className="rounded-2xl border border-line bg-white p-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="flex items-center gap-2 text-xs font-semibold tracking-[0.14em] text-ink uppercase">
+          <h2 className="flex items-center gap-2 text-xs font-semibold tracking-[0.14em] text-navy uppercase">
             <Users size={14} className="text-fog" aria-hidden="true" />
             Move products into categories
           </h2>
-          <p className="mt-1 text-sm text-smoke">
+          <p className="mt-1 text-sm text-slate">
             Products tagged before categories existed need to be filed. Tick them,
             pick a target, apply.
           </p>
@@ -117,7 +117,7 @@ export function BulkCategoryAssign({ categories = [] }) {
           type="button"
           onClick={() => load(1)}
           disabled={loading}
-          className="cursor-pointer rounded-full border border-line px-4 py-2 text-xs font-semibold tracking-[0.12em] text-ink uppercase transition-colors hover:border-brand hover:text-brand disabled:cursor-not-allowed disabled:opacity-60"
+          className="cursor-pointer rounded-full border border-line px-4 py-2 text-xs font-semibold tracking-[0.12em] text-navy uppercase transition-colors hover:border-brand hover:text-teal disabled:cursor-not-allowed disabled:opacity-60"
         >
           {loading ? "Loading…" : "Load products"}
         </button>
@@ -127,7 +127,7 @@ export function BulkCategoryAssign({ categories = [] }) {
         <>
           <div className="mt-4 flex flex-wrap items-end gap-3">
             <div className="flex flex-col gap-1">
-              <label htmlFor="bulk-target-category" className="text-xs font-semibold text-ink">
+              <label htmlFor="bulk-target-category" className="text-xs font-semibold text-navy">
                 Target category
               </label>
               <select
@@ -149,7 +149,7 @@ export function BulkCategoryAssign({ categories = [] }) {
             </div>
 
             <div className="flex flex-col gap-1">
-              <label htmlFor="bulk-target-sub" className="text-xs font-semibold text-ink">
+              <label htmlFor="bulk-target-sub" className="text-xs font-semibold text-navy">
                 Sub-category
               </label>
               <select
@@ -184,7 +184,7 @@ export function BulkCategoryAssign({ categories = [] }) {
           </div>
 
           <div className="mt-4 flex flex-wrap items-center gap-4 border-b border-line pb-3">
-            <label className="flex cursor-pointer items-center gap-2 text-sm text-ink">
+            <label className="flex cursor-pointer items-center gap-2 text-sm text-navy">
               <input
                 type="checkbox"
                 checked={allVisibleSelected}
@@ -193,7 +193,7 @@ export function BulkCategoryAssign({ categories = [] }) {
               />
               Select all on this page
             </label>
-            <label className="flex cursor-pointer items-center gap-2 text-sm text-ink">
+            <label className="flex cursor-pointer items-center gap-2 text-sm text-navy">
               <input
                 type="checkbox"
                 checked={onlyUnassigned}
@@ -210,9 +210,9 @@ export function BulkCategoryAssign({ categories = [] }) {
             </span>
           </div>
 
-          <ul className="mt-2 max-h-80 divide-y divide-[#F5F5F5] overflow-y-auto">
+          <ul className="mt-2 max-h-80 divide-y divide-line overflow-y-auto">
             {visible.length === 0 ? (
-              <li className="py-6 text-center text-sm text-smoke">
+              <li className="py-6 text-center text-sm text-slate">
                 {onlyUnassigned
                   ? "Every product on this page is already in a category."
                   : "No products on this page."}
@@ -229,7 +229,7 @@ export function BulkCategoryAssign({ categories = [] }) {
                       aria-label={`Select ${product.name}`}
                       className="h-4 w-4 shrink-0 cursor-pointer accent-ink"
                     />
-                    <span className="min-w-0 flex-1 truncate text-sm text-ink">
+                    <span className="min-w-0 flex-1 truncate text-sm text-navy">
                       {product.name}
                     </span>
                     <span className="shrink-0 text-xs text-fog">
@@ -248,7 +248,7 @@ export function BulkCategoryAssign({ categories = [] }) {
               type="button"
               onClick={() => load(Math.max(1, page - 1))}
               disabled={loading || page <= 1}
-              className="inline-flex cursor-pointer items-center gap-1 rounded-full px-3 py-1.5 text-xs font-semibold text-ink transition-colors hover:bg-mist disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex cursor-pointer items-center gap-1 rounded-full px-3 py-1.5 text-xs font-semibold text-navy transition-colors hover:bg-mint-soft disabled:cursor-not-allowed disabled:opacity-40"
             >
               <ChevronLeft size={14} aria-hidden="true" />
               Previous
@@ -260,7 +260,7 @@ export function BulkCategoryAssign({ categories = [] }) {
               type="button"
               onClick={() => load(Math.min(totalPages, page + 1))}
               disabled={loading || page >= totalPages}
-              className="inline-flex cursor-pointer items-center gap-1 rounded-full px-3 py-1.5 text-xs font-semibold text-ink transition-colors hover:bg-mist disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex cursor-pointer items-center gap-1 rounded-full px-3 py-1.5 text-xs font-semibold text-navy transition-colors hover:bg-mint-soft disabled:cursor-not-allowed disabled:opacity-40"
             >
               Next
               <ChevronRight size={14} aria-hidden="true" />

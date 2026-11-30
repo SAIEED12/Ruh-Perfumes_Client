@@ -51,19 +51,19 @@ const Signup = () => {
   };
 
   return (
-    <div className="flex w-full flex-col bg-ivory lg:min-h-screen lg:flex-row">
+    <div className="flex w-full flex-col bg-canvas lg:min-h-screen lg:flex-row">
       {/* Editorial panel */}
       <div className="relative hidden w-1/2 overflow-hidden lg:block">
         <BrandArt variant="signup" className="absolute inset-0 h-full w-full" alt="" />
-        <div className="absolute inset-0 bg-bordeaux/35" />
+        <div className="absolute inset-0 bg-navy/35" />
         <div className="relative flex h-full flex-col items-center justify-center p-12">
           <blockquote className="max-w-md text-center">
             <span className="mx-auto mb-5 block h-px w-12 bg-champagne" />
-            <p className="font-serif text-4xl leading-snug text-bordeaux">
+            <p className="font-serif text-4xl leading-snug text-navy">
               A scent becomes yours when it is worn.
             </p>
-            <p className="font-bengali mt-3 text-sm text-rose">সুগন্ধের আত্মা</p>
-            <p className="mt-4 text-sm leading-relaxed text-smoke">
+            <p className="font-bengali mt-3 text-sm text-teal">সুগন্ধের আত্মা</p>
+            <p className="mt-4 text-sm leading-relaxed text-slate">
               Join the house to save your favourites and follow your orders.
             </p>
           </blockquote>
@@ -73,10 +73,10 @@ const Signup = () => {
       {/* Right form panel */}
       <div className="flex w-full flex-col justify-start px-6 py-10 sm:px-10 lg:w-1/2 lg:justify-center lg:px-20 lg:py-16">
         <div className="mx-auto w-full max-w-sm">
-          <h1 className="mt-8 font-serif text-3xl text-ink lg:mt-0">
+          <h1 className="mt-8 font-serif text-3xl text-navy lg:mt-0">
             Create your account
           </h1>
-          <p className="mt-2 text-sm font-semibold text-smoke">
+          <p className="mt-2 text-sm font-semibold text-slate">
             Join Ruh Perfumes and keep your favourite scents close.
           </p>
 
@@ -86,14 +86,14 @@ const Signup = () => {
               name="username"
               className="flex flex-col gap-1.5"
             >
-              <Label className="text-sm font-medium text-ink">
+              <Label className="text-sm font-medium text-navy">
                 Username
               </Label>
               <Input
                 placeholder="Enter your username"
-                className="w-full rounded-xl border border-line bg-paper px-4 py-3 text-sm text-ink placeholder:text-fog outline-none focus:border-rose focus:ring-2 focus:ring-rose/20"
+                className="w-full rounded-xl border border-line bg-paper px-4 py-3 text-sm text-navy placeholder:text-fog outline-none focus:border-rose focus:ring-2 focus:ring-rose/20"
               />
-              <FieldError className="text-xs text-rose" />
+              <FieldError className="text-xs text-teal" />
             </TextField>
 
             <TextField
@@ -108,25 +108,25 @@ const Signup = () => {
                 return null;
               }}
             >
-              <Label className="text-sm font-medium text-ink">
+              <Label className="text-sm font-medium text-navy">
                 Email
               </Label>
               <Input
                 placeholder="Enter your email"
-                className="w-full rounded-xl border border-line bg-paper px-4 py-3 text-sm text-ink placeholder:text-fog outline-none focus:border-rose focus:ring-2 focus:ring-rose/20"
+                className="w-full rounded-xl border border-line bg-paper px-4 py-3 text-sm text-navy placeholder:text-fog outline-none focus:border-rose focus:ring-2 focus:ring-rose/20"
               />
-              <FieldError className="text-xs text-rose" />
+              <FieldError className="text-xs text-teal" />
             </TextField>
 
             <TextField isRequired name="phone" type="tel" className="flex flex-col gap-1.5">
-              <Label className="text-sm font-medium text-ink">
+              <Label className="text-sm font-medium text-navy">
                 Phone Number
               </Label>
               <Input
                 placeholder="Enter your phone number"
-                className="w-full rounded-xl border border-line bg-paper px-4 py-3 text-sm text-ink placeholder:text-fog outline-none focus:border-rose focus:ring-2 focus:ring-rose/20"
+                className="w-full rounded-xl border border-line bg-paper px-4 py-3 text-sm text-navy placeholder:text-fog outline-none focus:border-rose focus:ring-2 focus:ring-rose/20"
               />
-              <FieldError className="text-xs text-rose" />
+              <FieldError className="text-xs text-teal" />
             </TextField>
 
             <TextField
@@ -148,22 +148,22 @@ const Signup = () => {
                 return null;
               }}
             >
-              <Label className="text-sm font-medium text-ink">
+              <Label className="text-sm font-medium text-navy">
                 Password
               </Label>
               <Input
                 placeholder="Enter your password"
                 autoComplete="new-password"
-                className="w-full rounded-xl border border-line bg-paper px-4 py-3 text-sm text-ink placeholder:text-fog outline-none focus:border-rose focus:ring-2 focus:ring-rose/20"
+                className="w-full rounded-xl border border-line bg-paper px-4 py-3 text-sm text-navy placeholder:text-fog outline-none focus:border-rose focus:ring-2 focus:ring-rose/20"
               />
               <Description className="text-xs text-fog">
                 Must be at least 8 characters with 1 uppercase and 1 number
               </Description>
-              <FieldError className="text-xs text-rose" />
+              <FieldError className="text-xs text-teal" />
             </TextField>
 
             {error && (
-              <p className="text-sm text-rose" role="alert">
+              <p className="text-sm text-teal" role="alert">
                 {error}
               </p>
             )}
@@ -171,14 +171,14 @@ const Signup = () => {
             <Button
               type="submit"
               isDisabled={loading}
-              className="mt-2 flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-bordeaux py-3 text-sm font-semibold text-ivory transition-colors hover:bg-rose disabled:cursor-not-allowed disabled:opacity-60"
+              className="mt-2 flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-navy py-3 text-sm font-semibold text-ivory transition-colors hover:bg-teal disabled:cursor-not-allowed disabled:opacity-60"
             >
               <Check size={16} />
               {loading ? "Creating account…" : "Create account"}
             </Button>
           </form>
 
-          <p className="mt-8 text-center text-sm text-smoke">
+          <p className="mt-8 text-center text-sm text-slate">
             Already have an account?{" "}
             <Link
               href="/login"

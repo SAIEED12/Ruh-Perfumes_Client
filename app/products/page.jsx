@@ -106,7 +106,14 @@ const AllProductsPage = async ({ searchParams }) => {
 
   return (
     <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 ">
-      <h1 className="mb-6 font-serif text-3xl text-ink">All Products</h1>
+      <p className="eyebrow">The collection · All fragrances</p>
+      <h1 className="mt-3 font-serif text-3xl leading-tight text-navy sm:text-4xl">
+        All Products
+      </h1>
+      <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate">
+        Attars, oud and modern fragrances — filter by family and price to find
+        the scent that feels like yours.
+      </p>
 
       <Suspense fallback={null}>
         <FilterNavigationProvider>

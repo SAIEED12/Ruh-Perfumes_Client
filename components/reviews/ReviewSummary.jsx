@@ -10,11 +10,11 @@ export function ReviewSummary({ summary, className = "" }) {
   return (
     <div className={`flex flex-col gap-5 ${className}`}>
       <div className="flex flex-col items-center justify-center rounded-2xl border border-sand-line bg-white px-6 py-5 text-center">
-        <span className="font-serif text-4xl leading-none text-ink">
+        <span className="font-serif text-4xl leading-none text-navy">
           {total > 0 ? average.toFixed(1) : "—"}
         </span>
         <StarRating value={average} size={16} className="mt-2" />
-        <span className="mt-1.5 text-xs text-smoke">
+        <span className="mt-1.5 text-xs text-slate">
           {total > 0
             ? `${total} review${total === 1 ? "" : "s"}`
             : "No reviews yet"}
@@ -27,7 +27,7 @@ export function ReviewSummary({ summary, className = "" }) {
           const percent = total > 0 ? Math.round((count / total) * 100) : 0;
           return (
             <div key={star} className="flex items-center gap-3 text-xs">
-              <span className="flex w-9 shrink-0 items-center gap-1 text-smoke">
+              <span className="flex w-9 shrink-0 items-center gap-1 text-slate">
                 {star}
                 <Star
                   size={11}

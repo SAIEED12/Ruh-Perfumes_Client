@@ -5,7 +5,7 @@ import { categoryHref, subcategoryHref } from "@/lib/categories";
 // pages both render it so the two stay visually identical.
 const CHIP =
   "inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-semibold no-underline transition-colors";
-const CHIP_IDLE = `${CHIP} border-line bg-sand-soft text-ink hover:border-brand hover:text-brand`;
+const CHIP_IDLE = `${CHIP} border-line bg-canvas text-navy hover:border-brand hover:text-brand`;
 const CHIP_ACTIVE = `${CHIP} border-brand bg-brand text-white`;
 
 const CountBadge = ({ count, active = false }) => {

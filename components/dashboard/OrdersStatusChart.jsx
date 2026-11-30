@@ -10,14 +10,14 @@ import {
 } from "recharts";
 
 const SLICE_COLORS = {
-  pending: "#78716c",
-  confirmed: "#f59e0b",
-  shipped: "#0ea5e9",
-  delivered: "#10b981",
-  cancelled: "#ef4444",
+  pending: "#B8A992",
+  confirmed: "#D9C3A5",
+  shipped: "#8A5F14",
+  delivered: "#1A1714",
+  cancelled: "#E5DBD0",
 };
 
-const FALLBACK_COLOR = "#e5e5e5";
+const FALLBACK_COLOR = "#E5DBD0";
 
 export function OrdersStatusChart({ data }) {
   const rows = Array.isArray(data) ? data : [];
@@ -26,17 +26,17 @@ export function OrdersStatusChart({ data }) {
   return (
     <section
       aria-label="Orders by status"
-      className="w-full overflow-hidden rounded-2xl border border-line bg-white shadow-sm shadow-black/5"
+      className="sheet w-full overflow-hidden"
     >
       <div className="flex items-center justify-between border-b border-line px-5 py-4">
-        <h3 className="font-serif text-lg text-ink">Orders by status (Last 30 days)</h3>
-        <span className="rounded-full border border-line bg-white px-3 py-1.5 text-xs font-semibold text-smoke">
+        <h3 className="font-serif text-lg text-navy">Orders by status (Last 30 days)</h3>
+        <span className="rounded-full border border-mint bg-mint px-3 py-1.5 text-xs font-semibold text-teal">
           {total} total
         </span>
       </div>
       <div className="px-2 py-4">
         {total === 0 ? (
-          <p className="px-5 py-8 text-center text-sm text-smoke">
+          <p className="px-5 py-8 text-center text-sm text-fog">
             No orders yet.
           </p>
         ) : (
@@ -46,7 +46,7 @@ export function OrdersStatusChart({ data }) {
                 <Tooltip
                   contentStyle={{
                     borderRadius: 8,
-                    border: "1px solid #e5e5e5",
+                    border: "1px solid #E5DBD0",
                     fontSize: 12,
                   }}
                   formatter={(value, name) => {
@@ -60,7 +60,7 @@ export function OrdersStatusChart({ data }) {
                 <Legend
                   iconType="circle"
                   iconSize={8}
-                  wrapperStyle={{ fontSize: 12, color: "#8a8a8a" }}
+                  wrapperStyle={{ fontSize: 12, color: "#6B5B4E" }}
                   formatter={(value, entry) =>
                     `${value} · ${entry?.payload?.count ?? 0}`
                   }
@@ -88,7 +88,7 @@ export function OrdersStatusChart({ data }) {
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center pb-10"
             >
-              <span className="font-serif text-3xl text-ink tabular-nums">
+              <span className="font-serif text-3xl text-navy tabular-nums">
                 {total}
               </span>
               <span className="text-xs text-fog">orders</span>

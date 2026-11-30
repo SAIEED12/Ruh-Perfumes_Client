@@ -36,7 +36,7 @@ const AdminProductsPage = async ({ searchParams }) => {
   return (
     <div>
       <div className="flex justify-between items-center my-5 ">
-        <h1 className="truncate font-serif text-xl text-ink md:text-3xl">Products</h1>
+        <h1 className="truncate font-serif text-xl text-navy md:text-3xl">Products</h1>
         <AddProductModal categories={categories} />
       </div>
       <Suspense>
@@ -47,7 +47,7 @@ const AdminProductsPage = async ({ searchParams }) => {
         />
       </Suspense>
       {list.length === 0 && searchText ? (
-        <p className="mb-4 text-sm text-smoke">
+        <p className="mb-4 text-sm text-slate">
           No products found for &ldquo;{searchText}&rdquo;.
         </p>
       ) : null}

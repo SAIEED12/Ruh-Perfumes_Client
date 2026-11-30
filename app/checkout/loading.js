@@ -7,7 +7,7 @@ import {
 export default function Loading() {
   return (
     <LoadingRegion label="Loading checkout…">
-      <main className="flex flex-1 flex-col bg-sand-soft">
+      <main className="flex flex-1 flex-col bg-canvas">
         <header className="border-b border-sand-line bg-sand">
           <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
             <SkeletonBlock className="h-3 w-36" />
@@ -30,7 +30,7 @@ export default function Loading() {
                 {[0, 1, 2].map((key) => (
                   <div
                     key={key}
-                    className="flex gap-3 rounded-2xl border border-sand-line/70 bg-sand-soft/60 p-3 sm:gap-4 sm:p-4"
+                    className="flex gap-3 rounded-2xl border border-sand-line/70 bg-canvas/60 p-3 sm:gap-4 sm:p-4"
                   >
                     <SkeletonBlock className="h-16 w-16 shrink-0 rounded-xl sm:h-20 sm:w-20" />
                     <div className="flex-1">

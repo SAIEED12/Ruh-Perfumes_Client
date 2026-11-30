@@ -79,9 +79,9 @@ export function CustomersTable({ customers }) {
           value={query}
           onChange={handleQueryChange}
           placeholder="Search by name, email, or phone…"
-          className="w-full rounded-xl border border-line bg-white px-4 py-2.5 text-sm text-ink placeholder:text-fog outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 sm:max-w-sm"
+          className="w-full rounded-xl border border-line bg-white px-4 py-2.5 text-sm text-navy placeholder:text-fog outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 sm:max-w-sm"
         />
-        <p className="text-sm text-brand font-semibold sm:ml-auto">
+        <p className="text-sm text-teal font-semibold sm:ml-auto">
           Showing {start}–{end} of {filteredTotal} customers
         </p>
       </div>
@@ -104,16 +104,16 @@ export function CustomersTable({ customers }) {
                       {customer.name || "—"}
                     </Table.Cell>
                     <Table.Cell>
-                      <span className="block font-semibold text-ink">
+                      <span className="block font-semibold text-navy">
                         {customer.email || "—"}
                       </span>
                     </Table.Cell>
                     <Table.Cell>
-                      <span className="block font-semibold text-ink">
+                      <span className="block font-semibold text-navy">
                         {customer.phone || "—"}
                       </span>
                     </Table.Cell>
-                    <Table.Cell className="text-smoke">
+                    <Table.Cell className="text-slate">
                       {formatDate(customer.createdAt)}
                     </Table.Cell>
                   </Table.Row>
@@ -125,7 +125,7 @@ export function CustomersTable({ customers }) {
       </Table>
 
       {rows.length === 0 ? (
-        <p className="mt-4 rounded-2xl border border-dashed border-line bg-white px-6 py-10 text-center text-sm text-smoke">
+        <p className="mt-4 rounded-2xl border border-dashed border-line bg-white px-6 py-10 text-center text-sm text-slate">
           No customers found. Try a different search.
         </p>
       ) : null}

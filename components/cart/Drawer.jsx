@@ -8,7 +8,7 @@ import { useRouter } from "next/navigation";
 import { useCart } from "./CartProvider";
 
 const triggerClassName =
-  "flex h-auto min-w-0 items-center gap-2 rounded-full border border-[#1A1A1A] px-4 py-2 text-xs font-semibold tracking-[0.15em] text-[#1A1A1A] hover:bg-[#1A1A1A] hover:text-white";
+  "flex h-auto min-w-0 items-center gap-2 rounded-full border border-navy px-4 py-2 text-xs font-semibold tracking-[0.15em] text-navy hover:bg-navy hover:text-white";
 
 export function CartDrawer({ compact = false }) {
   const router = useRouter();
@@ -21,7 +21,7 @@ export function CartDrawer({ compact = false }) {
         <Button
           variant="ghost"
           aria-label={`Open cart, ${count} items`}
-          className="flex h-auto min-w-0 items-center gap-1 rounded-full border border-ink px-3 py-2 text-ink hover:bg-ink hover:text-white"
+          className="flex h-auto min-w-0 items-center gap-1 rounded-full border border-ink px-3 py-2 text-navy hover:bg-ink hover:text-white"
         >
           <ShoppingBag size={18} strokeWidth={1.75} />
           <span className="flex h-5 w-5 items-center justify-center rounded-full bg-black text-[11px] font-bold text-white">
@@ -54,7 +54,7 @@ export function CartDrawer({ compact = false }) {
                 <div className="flex flex-col gap-2">
                   <p>Your cart is empty.</p>
                   {isGuest ? (
-                    <p className="text-xs text-[#8A8A8A]">
+                    <p className="text-xs text-fog">
                       Sign in to sync your cart across devices.
                     </p>
                   ) : null}
@@ -68,10 +68,10 @@ export function CartDrawer({ compact = false }) {
                     return (
                       <li
                         key={lineKey}
-                        className="flex gap-3 border-b border-[#F0F0F0] pb-4 last:border-0"
+                        className="flex gap-3 border-b border-line pb-4 last:border-0"
                       >
                         {item.image ? (
-                          <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-[#F5F5F5]">
+                          <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-canvas">
                             <Image
                               src={item.image}
                               alt={item.name || "Cart item"}
@@ -82,15 +82,15 @@ export function CartDrawer({ compact = false }) {
                           </div>
                         ) : null}
                         <div className="min-w-0 flex-1">
-                          <p className="truncate text-sm font-semibold text-[#1A1A1A]">
+                          <p className="truncate text-sm font-semibold text-navy">
                             {item.name || item.productId}
                           </p>
                           {item.size ? (
-                            <p className="text-xs text-[#8A8A8A]">
+                            <p className="text-xs text-fog">
                               Volume: {item.size}
                             </p>
                           ) : null}
-                          <p className="text-xs text-[#8A8A8A]">
+                          <p className="text-xs text-fog">
                             ৳{(Number(item.price) || 0).toLocaleString()} each
                           </p>
                           <div className="mt-2 flex items-center gap-2">
@@ -98,7 +98,7 @@ export function CartDrawer({ compact = false }) {
                               type="button"
                               onClick={() => setQty(lineKey, item.qty - 1)}
                               aria-label={`Decrease quantity of ${item.name || item.productId}`}
-                              className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-[#E5E5E5] text-[#1A1A1A] hover:border-brand hover:text-brand"
+                              className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-line text-navy hover:border-brand hover:text-brand"
                             >
                               <Minus size={13} />
                             </button>
@@ -112,7 +112,7 @@ export function CartDrawer({ compact = false }) {
                               type="button"
                               onClick={() => setQty(lineKey, item.qty + 1)}
                               aria-label={`Increase quantity of ${item.name || item.productId}`}
-                              className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-[#E5E5E5] text-[#1A1A1A] hover:border-brand hover:text-brand"
+                              className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-line text-navy hover:border-brand hover:text-brand"
                             >
                               <Plus size={13} />
                             </button>
@@ -120,7 +120,7 @@ export function CartDrawer({ compact = false }) {
                               type="button"
                               onClick={() => removeItem(lineKey)}
                               aria-label={`Remove ${item.name || item.productId} from cart`}
-                              className="ml-auto flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-[#8A8A8A] hover:bg-red-50 hover:text-brand"
+                              className="ml-auto flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-fog hover:bg-red-50 hover:text-brand"
                             >
                               <Trash2 size={14} />
                             </button>
@@ -145,7 +145,7 @@ export function CartDrawer({ compact = false }) {
                   <Button
                     slot="close"
                     variant="secondary"
-                    className="cursor-pointer rounded-full border border-[#E5E5E5] bg-transparent px-4 py-2 text-xs font-semibold tracking-[0.12em] text-[#1A1A1A] transition-colors hover:border-brand hover:bg-brand-soft hover:text-brand"
+                    className="cursor-pointer rounded-full border border-line bg-transparent px-4 py-2 text-xs font-semibold tracking-[0.12em] text-navy transition-colors hover:border-brand hover:bg-brand-soft hover:text-brand"
                   >
                     Close
                   </Button>

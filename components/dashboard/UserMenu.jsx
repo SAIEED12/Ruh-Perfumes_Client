@@ -57,13 +57,13 @@ export default function UserMenu() {
         onClick={() => setOpen((previous) => !previous)}
         aria-expanded={open}
         aria-controls={menuId}
-        className="flex w-full cursor-pointer items-center gap-3 rounded-xl bg-mist px-3 py-2.5 text-left transition-colors hover:bg-brand-soft/60"
+        className="flex w-full cursor-pointer items-center gap-3 rounded-xl bg-mint px-3 py-2.5 text-left transition-colors hover:bg-brand-soft/60"
       >
         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-bold text-white">
           {initial}
         </span>
         <span className="min-w-0 flex-1">
-          <span className="block truncate text-sm font-semibold text-ink">
+          <span className="block truncate text-sm font-semibold text-navy">
             {user?.name ?? "Account"}
           </span>
           <span className="block truncate text-xs text-fog">
@@ -85,7 +85,7 @@ export default function UserMenu() {
           className="absolute bottom-full left-0 right-0 z-50 mb-2 overflow-hidden rounded-xl border border-line bg-white shadow-xl shadow-black/10"
         >
           <div className="px-4 py-3">
-            <p className="break-words text-sm font-semibold text-ink">
+            <p className="break-words text-sm font-semibold text-navy">
               {user?.name ?? "Account"}
             </p>
             {user?.email ? (
@@ -97,7 +97,7 @@ export default function UserMenu() {
               type="button"
               onClick={handleSignOut}
               disabled={isSigningOut}
-              className="flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium text-brand transition-colors hover:bg-brand-soft disabled:cursor-not-allowed disabled:opacity-60"
+              className="flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium text-teal transition-colors hover:bg-brand-soft disabled:cursor-not-allowed disabled:opacity-60"
             >
               <LogOut size={16} aria-hidden="true" />
               {isSigningOut ? "Signing out..." : "Sign out"}

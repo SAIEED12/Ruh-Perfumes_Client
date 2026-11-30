@@ -13,8 +13,8 @@ const AdminCategoriesPage = async () => {
   return (
     <div>
       <div className="my-5">
-        <h1 className="truncate font-serif text-xl text-ink md:text-3xl">Categories</h1>
-        <p className="mt-2 text-sm text-smoke">
+        <h1 className="truncate font-serif text-xl text-navy md:text-3xl">Categories</h1>
+        <p className="mt-2 text-sm text-slate">
           Add as many categories and sub-categories as you need. Every one you
           create appears immediately in the storefront menus, category pages and
           product filters.

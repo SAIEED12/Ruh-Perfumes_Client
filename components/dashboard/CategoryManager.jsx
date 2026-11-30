@@ -16,13 +16,13 @@ import {
 import { toUserMessage } from "@/lib/error-message";
 
 const inputClassName =
-  "w-full rounded-xl border border-[#E5E5E5] bg-white px-3 py-2 text-sm text-[#1A1A1A] placeholder:text-[#8A8A8A] outline-none focus:border-brand focus:ring-2 focus:ring-brand/20";
+  "w-full rounded-xl border border-line bg-white px-3 py-2 text-sm text-navy placeholder:text-fog outline-none focus:border-brand focus:ring-2 focus:ring-brand/20";
 const ghostButtonClassName =
-  "inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-[#525252] transition-colors hover:bg-brand-soft hover:text-brand disabled:cursor-not-allowed disabled:opacity-40";
+  "inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-slate transition-colors hover:bg-brand-soft hover:text-teal disabled:cursor-not-allowed disabled:opacity-40";
 const saveButtonClassName =
   "cursor-pointer rounded-full bg-brand px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.12em] text-white uppercase transition-colors hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-60";
 const cancelButtonClassName =
-  "inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-[#8A8A8A] transition-colors hover:bg-[#F5F5F5] hover:text-[#1A1A1A]";
+  "inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-fog transition-colors hover:bg-canvas hover:text-navy";
 
 export function CategoryManager({ categories = [] }) {
   const router = useRouter();
@@ -214,7 +214,7 @@ export function CategoryManager({ categories = [] }) {
     <div className="flex flex-col gap-5">
       {categories.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-line bg-white px-6 py-10 text-center">
-          <p className="text-sm text-smoke">
+          <p className="text-sm text-slate">
             No categories yet. Create your first one, or start from the suggested
             scent families (Floral, Oud &amp; Woody, Musk &amp; Attar, Gift Sets).
           </p>
@@ -258,7 +258,7 @@ export function CategoryManager({ categories = [] }) {
                     className="h-10 w-10 shrink-0 rounded-xl border border-line object-cover"
                   />
                 ) : (
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-mist text-sm font-semibold text-smoke">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-mint text-sm font-semibold text-slate">
                     {String(category.name ?? "?").trim().charAt(0).toUpperCase() || "?"}
                   </span>
                 )}
@@ -305,7 +305,7 @@ export function CategoryManager({ categories = [] }) {
                       />
                     </div>
                     <div className="mt-2 flex max-w-xs flex-wrap items-center gap-2">
-                      <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-brand hover:underline">
+                      <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-teal hover:underline">
                         <ImagePlus size={14} />
                         <input
                           type="file"
@@ -325,7 +325,7 @@ export function CategoryManager({ categories = [] }) {
                               return { ...prev, file: null, preview: null, imageUrl: "", removeImage: true };
                             })
                           }
-                          className="text-xs font-semibold text-fog hover:text-brand hover:underline"
+                          className="text-xs font-semibold text-fog hover:text-teal hover:underline"
                         >
                           Remove image
                         </button>
@@ -337,7 +337,7 @@ export function CategoryManager({ categories = [] }) {
                   </div>
                 ) : (
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-semibold text-ink">{category.name}</p>
+                    <p className="truncate text-sm font-semibold text-navy">{category.name}</p>
                     <p className="truncate text-xs text-fog">
                      {category.productCount ?? 0} product
                       {(category.productCount ?? 0) === 1 ? "" : "s"}
@@ -434,7 +434,7 @@ export function CategoryManager({ categories = [] }) {
                             />
                           ) : (
                             <>
-                              <span className="min-w-0 flex-1 truncate text-sm text-ink">
+                              <span className="min-w-0 flex-1 truncate text-sm text-navy">
                                 {sub.name}
                               </span>
                               <span className="shrink-0 text-xs text-fog">
@@ -528,7 +528,7 @@ export function CategoryManager({ categories = [] }) {
                     <button
                       type="button"
                       onClick={() => setAddingSubFor(category._id)}
-                      className="mt-3 inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold tracking-[0.1em] text-brand uppercase hover:underline"
+                      className="mt-3 inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold tracking-[0.1em] text-teal uppercase hover:underline"
                     >
                       <Plus size={13} />
                       Add sub-category
@@ -572,7 +572,7 @@ export function CategoryManager({ categories = [] }) {
               className={`${inputClassName} max-w-sm flex-1`}
               aria-label="New category image URL"
             />
-            <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-brand hover:underline">
+            <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-teal hover:underline">
               <ImagePlus size={14} />
               <input
                 type="file"
@@ -608,7 +608,7 @@ export function CategoryManager({ categories = [] }) {
         <button
           type="button"
           onClick={() => setIsAddingCategory(true)}
-          className="inline-flex w-fit cursor-pointer items-center gap-2 rounded-full bg-[#1A1A1A] px-4 py-2 text-xs font-semibold tracking-[0.12em] text-white uppercase transition-colors hover:bg-brand"
+          className="inline-flex w-fit cursor-pointer items-center gap-2 rounded-full bg-navy px-4 py-2 text-xs font-semibold tracking-[0.12em] text-white uppercase transition-colors hover:bg-brand"
         >
           <Plus size={15} strokeWidth={2} />
           ADD CATEGORY
@@ -653,20 +653,20 @@ function ConfirmDeleteDialog({ title, body, isPending = false, onCancel, onConfi
         onClick={onCancel}
         className="absolute inset-0 cursor-default"
       />
-      <div className="relative w-full max-w-md rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xl">
+      <div className="relative w-full max-w-md rounded-2xl border border-line bg-white p-6 shadow-xl">
         <div className="flex items-center gap-3">
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand text-white">
             <Trash2 size={18} strokeWidth={1.75} />
           </span>
-          <h2 className="font-serif text-xl text-[#1A1A1A]">{title}</h2>
+          <h2 className="font-serif text-xl text-navy">{title}</h2>
         </div>
-        <p className="mt-3 text-sm leading-6 text-[#525252]">{body}</p>
+        <p className="mt-3 text-sm leading-6 text-slate">{body}</p>
         <div className="mt-6 flex justify-end gap-2">
           <button
             type="button"
             onClick={onCancel}
             disabled={isPending}
-            className="cursor-pointer rounded-full border border-[#E5E5E5] bg-transparent px-4 py-2 text-xs font-semibold tracking-[0.12em] text-[#1A1A1A] uppercase transition-colors hover:border-brand hover:bg-brand-soft hover:text-brand"
+            className="cursor-pointer rounded-full border border-line bg-transparent px-4 py-2 text-xs font-semibold tracking-[0.12em] text-navy uppercase transition-colors hover:border-brand hover:bg-brand-soft hover:text-teal"
           >
             Cancel
           </button>

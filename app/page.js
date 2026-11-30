@@ -1,9 +1,11 @@
 import Hero from "@/components/Hero";
-import ScentFamilies from "@/components/home/ScentFamilies";
+import CategoryRail from "@/components/home/CategoryRail";
 import FeaturedProducts from "@/components/home/FeaturedProducts";
-import HouseOfRuh from "@/components/home/HouseOfRuh";
+import PromoBanners from "@/components/home/PromoBanners";
 import CraftStrip from "@/components/home/CraftStrip";
-import GiftingCTA from "@/components/home/GiftingCTA";
+import HouseOfRuh from "@/components/home/HouseOfRuh";
+import Testimonials from "@/components/home/Testimonials";
+import NewsletterBand from "@/components/home/NewsletterBand";
 
 const SERVER_URL = process.env.SERVER_URL;
 
@@ -25,13 +27,15 @@ export default async function Home() {
   const products = await getProducts();
 
   return (
-    <div className="flex min-h-screen flex-col bg-ivory">
+    <div className="flex min-h-screen flex-col bg-cream">
       <Hero />
-      <ScentFamilies />
+      <CategoryRail />
       <FeaturedProducts products={products} />
-      <HouseOfRuh />
+      <PromoBanners />
       <CraftStrip />
-      <GiftingCTA />
+      <HouseOfRuh />
+      <Testimonials />
+      <NewsletterBand />
     </div>
   );
 }

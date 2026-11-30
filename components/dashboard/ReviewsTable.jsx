@@ -11,7 +11,7 @@ import { deleteReview, setReviewHidden } from "@/lib/actions/reviews";
 import { productHrefFrom } from "@/lib/product-url";
 
 const iconButtonClassName =
-  "inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-[#525252] transition-colors outline-none hover:bg-brand-soft hover:text-brand focus-visible:ring-2 focus-visible:ring-brand/40 disabled:cursor-wait disabled:opacity-60";
+  "inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-slate transition-colors outline-none hover:bg-brand-soft hover:text-teal focus-visible:ring-2 focus-visible:ring-brand/40 disabled:cursor-wait disabled:opacity-60";
 
 const FILTERS = [
   { key: "all", label: "All" },
@@ -158,7 +158,7 @@ export function ReviewsTable({
                 className={`cursor-pointer rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${
                   active
                     ? "bg-ink text-white"
-                    : "border border-line bg-white text-smoke hover:border-brand hover:text-brand"
+                    : "border border-line bg-white text-slate hover:border-brand hover:text-teal"
                 }`}
               >
                 {filter.label}
@@ -177,7 +177,7 @@ export function ReviewsTable({
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search product, customer, comment…"
             aria-label="Search reviews"
-            className="w-full rounded-full border border-[#E5E5E5] bg-white px-4 py-2 text-sm text-[#1A1A1A] placeholder:text-[#8A8A8A] outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
+            className="w-full rounded-full border border-line bg-white px-4 py-2 text-sm text-navy placeholder:text-fog outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
           />
           <button
             type="submit"
@@ -189,14 +189,14 @@ export function ReviewsTable({
       </div>
 
       {safeTotal > 0 ? (
-        <p className="mb-3 text-sm font-semibold text-brand">
+        <p className="mb-3 text-sm font-semibold text-teal">
           Showing {start}–{end} of {safeTotal} reviews
         </p>
       ) : null}
 
       {rows.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-line bg-white px-6 py-10 text-center">
-          <p className="text-sm text-smoke">
+          <p className="text-sm text-slate">
             {initialQuery
               ? `No reviews found for “${initialQuery}”.`
               : "No reviews yet."}
@@ -222,16 +222,16 @@ export function ReviewsTable({
                       {review.productId ? (
                         <Link
                           href={productHrefFrom(review.productId, review.productSlug)}
-                          className="font-bold text-ink transition-colors hover:text-brand"
+                          className="font-bold text-navy transition-colors hover:text-teal"
                         >
                           {review.productName || "View product"}
                         </Link>
                       ) : (
-                        <span className="text-smoke">Unknown product</span>
+                        <span className="text-slate">Unknown product</span>
                       )}
                     </Table.Cell>
                     <Table.Cell>
-                      <span className="block font-semibold text-ink">
+                      <span className="block font-semibold text-navy">
                         {review.userName || "Customer"}
                       </span>
                       {review.userEmail ? (
@@ -243,18 +243,18 @@ export function ReviewsTable({
                     <Table.Cell>
                       <div className="flex items-center gap-1.5">
                         <StarRating value={review.rating} size={12} />
-                        <span className="text-xs font-semibold text-smoke">
+                        <span className="text-xs font-semibold text-slate">
                           {review.rating}
                         </span>
                       </div>
                     </Table.Cell>
                     <Table.Cell>
-                      <p className="line-clamp-2 max-w-xs text-sm text-smoke">
+                      <p className="line-clamp-2 max-w-xs text-sm text-slate">
                         {review.comment || "—"}
                       </p>
                     </Table.Cell>
                     <Table.Cell>
-                      <span className="whitespace-nowrap text-xs text-smoke">
+                      <span className="whitespace-nowrap text-xs text-slate">
                         {formatDate(review.createdAt)}
                       </span>
                     </Table.Cell>
@@ -297,7 +297,7 @@ export function ReviewsTable({
                           }}
                           aria-label="Delete review"
                           title="Delete"
-                          className={`${iconButtonClassName} hover:bg-red-50 hover:text-brand`}
+                          className={`${iconButtonClassName} hover:bg-red-50 hover:text-teal`}
                         >
                           <Trash2 size={16} strokeWidth={1.75} />
                         </button>
@@ -365,19 +365,19 @@ export function ReviewsTable({
           className="bg-black/40 backdrop-blur-sm"
         >
           <Modal.Container placement="auto">
-            <Modal.Dialog className="rounded-2xl border border-[#E5E5E5] bg-white shadow-xl shadow-black/10 sm:max-w-md">
-              <Modal.CloseTrigger className="rounded-full text-[#8A8A8A] transition-colors hover:bg-[#F5F5F5] hover:text-[#1A1A1A]" />
+            <Modal.Dialog className="rounded-2xl border border-line bg-white shadow-xl shadow-black/10 sm:max-w-md">
+              <Modal.CloseTrigger className="rounded-full text-fog transition-colors hover:bg-canvas hover:text-navy" />
 
-              <Modal.Header className="border-b border-[#E5E5E5] px-6 py-5">
+              <Modal.Header className="border-b border-line px-6 py-5">
                 <div className="flex items-center gap-3">
                   <Modal.Icon className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand text-white">
                     <Trash2 className="size-5" strokeWidth={1.75} />
                   </Modal.Icon>
-                  <Modal.Heading className="font-serif text-2xl text-[#1A1A1A]">
+                  <Modal.Heading className="font-serif text-2xl text-navy">
                     Delete review
                   </Modal.Heading>
                 </div>
-                <p className="mt-2 text-sm leading-5 text-[#525252]">
+                <p className="mt-2 text-sm leading-5 text-slate">
                   Are you sure you want to permanently delete this review
                   {deletingReview?.productName
                     ? ` for “${deletingReview.productName}”`
@@ -386,9 +386,9 @@ export function ReviewsTable({
                 </p>
               </Modal.Header>
 
-              <Modal.Footer className="border-t border-[#E5E5E5] bg-[#FAFAFA] px-6 py-4">
+              <Modal.Footer className="border-t border-line bg-canvas px-6 py-4">
                 {deleteError ? (
-                  <p className="mr-auto text-sm text-brand" role="alert">
+                  <p className="mr-auto text-sm text-teal" role="alert">
                     {deleteError}
                   </p>
                 ) : null}
@@ -400,7 +400,7 @@ export function ReviewsTable({
                     }
                   }}
                   isDisabled={isDeleting}
-                  className="cursor-pointer rounded-full border border-[#E5E5E5] bg-transparent px-4 py-2 text-xs font-semibold tracking-[0.12em] text-[#1A1A1A] transition-colors hover:border-brand hover:bg-brand-soft hover:text-brand disabled:cursor-not-allowed disabled:opacity-60"
+                  className="cursor-pointer rounded-full border border-line bg-transparent px-4 py-2 text-xs font-semibold tracking-[0.12em] text-navy transition-colors hover:border-brand hover:bg-brand-soft hover:text-teal disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   CANCEL
                 </Button>

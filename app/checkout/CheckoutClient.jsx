@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
@@ -35,7 +35,7 @@ const cardClass =
   "rounded-3xl border border-sand-line bg-white shadow-[0_18px_44px_-32px_rgba(26,26,26,0.35)]";
 
 const inputClass =
-  "w-full max-w-full rounded-xl border border-sand-line bg-cream px-4 py-3 text-base text-ink placeholder:text-fog outline-none transition-colors focus:border-brand focus:ring-2 focus:ring-brand/20 sm:text-sm";
+  "w-full max-w-full rounded-xl border border-sand-line bg-cream px-4 py-3 text-base text-navy placeholder:text-fog outline-none transition-colors focus:border-brand focus:ring-2 focus:ring-brand/20 sm:text-sm";
 
 const pillLinkClass =
   "inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-brand px-6 py-2.5 text-xs font-semibold tracking-[0.12em] text-white no-underline transition-colors hover:bg-brand-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
@@ -44,13 +44,13 @@ const submitButtonClass =
   "block min-h-12 w-full cursor-pointer rounded-full bg-brand px-6 py-3 text-center text-xs font-semibold break-words whitespace-normal uppercase tracking-[0.08em] text-white transition-colors hover:bg-brand-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm";
 
 const stepperButtonClass =
-  "inline-flex touch-manipulation items-center justify-center text-ink transition-colors hover:text-brand disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
+  "inline-flex touch-manipulation items-center justify-center text-navy transition-colors hover:text-brand disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
 
 const summaryRowClass =
-  "flex gap-3 rounded-2xl border border-sand-line/70 bg-sand-soft/60 p-3 sm:gap-4 sm:p-4";
+  "flex gap-3 rounded-2xl border border-sand-line/70 bg-canvas/60 p-3 sm:gap-4 sm:p-4";
 
 const thumbClass =
-  "relative shrink-0 overflow-hidden rounded-xl bg-sand-soft ring-1 ring-sand-line";
+  "relative shrink-0 overflow-hidden rounded-xl bg-canvas ring-1 ring-sand-line";
 
 function CheckoutHeader() {
   return (
@@ -59,10 +59,10 @@ function CheckoutHeader() {
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand">
           Secure checkout
         </p>
-        <h1 className="mt-2 font-serif text-2xl font-semibold text-ink sm:text-3xl lg:text-4xl">
+        <h1 className="mt-2 font-serif text-2xl font-semibold text-navy sm:text-3xl lg:text-4xl">
           Checkout
         </h1>
-        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-smoke">
+        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate">
           Cash on delivery · Delivery charge ৳70 inside Dhaka · ৳120 outside
           Dhaka · We call to confirm every order before it ships.
         </p>
@@ -73,7 +73,7 @@ function CheckoutHeader() {
 
 function StepHeading({ step, children }) {
   return (
-    <h2 className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-ink">
+    <h2 className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-navy">
       <span
         aria-hidden="true"
         className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-soft text-sm font-semibold text-brand"
@@ -89,7 +89,7 @@ function PaymentMethodFieldset() {
   return (
     <fieldset className="rounded-2xl border border-sand-line bg-cream p-4 sm:p-5">
       <legend className="sr-only">Payment method</legend>
-      <p aria-hidden="true" className="text-sm font-medium text-ink">
+      <p aria-hidden="true" className="text-sm font-medium text-navy">
         Payment method
       </p>
       <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-brand/30 bg-white p-3.5">
@@ -100,10 +100,10 @@ function PaymentMethodFieldset() {
           className="mt-0.5 h-4 w-4 shrink-0 accent-brand"
         />
         <span className="min-w-0">
-          <span className="block text-sm font-semibold text-ink">
+          <span className="block text-sm font-semibold text-navy">
             Cash on Delivery
           </span>
-          <span className="mt-0.5 block text-xs leading-relaxed text-smoke">
+          <span className="mt-0.5 block text-xs leading-relaxed text-slate">
             Pay in cash when your order arrives. We call to confirm before
             dispatch.
           </span>
@@ -139,10 +139,10 @@ function DeliveryAreaRadios({ value, onChange, showError }) {
               onChange={() => onChange(area.id)}
               className="h-4 w-4 shrink-0 accent-brand"
             />
-            <span className="min-w-0 flex-1 text-sm font-semibold text-ink">
+            <span className="min-w-0 flex-1 text-sm font-semibold text-navy">
               {area.label}
             </span>
-            <span className="text-sm font-semibold tabular-nums text-ink">
+            <span className="text-sm font-semibold tabular-nums text-navy">
               ৳{area.charge}
             </span>
           </label>
@@ -159,7 +159,7 @@ function DeliveryAreaRadios({ value, onChange, showError }) {
 
 function CheckoutHelp() {
   return (
-    <ul className="mt-1 flex flex-col gap-2.5 border-t border-sand-line pt-4 text-xs text-smoke sm:text-sm">
+    <ul className="mt-1 flex flex-col gap-2.5 border-t border-sand-line pt-4 text-xs text-slate sm:text-sm">
       <li className="flex items-start gap-2.5">
         <Truck aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
         <span>Cash on delivery — pay in cash when your order arrives.</span>
@@ -221,7 +221,7 @@ function DeliveryDetailsForm({
       <StepHeading step={2}>Delivery details</StepHeading>
       <form onSubmit={onSubmit} className="mt-4 flex flex-col gap-4" noValidate>
         <div>
-          <label htmlFor="co-name" className="mb-1.5 block text-sm font-medium text-ink">
+          <label htmlFor="co-name" className="mb-1.5 block text-sm font-medium text-navy">
             Full name
           </label>
           <input
@@ -242,7 +242,7 @@ function DeliveryDetailsForm({
         </div>
 
         <div>
-          <label htmlFor="co-phone" className="mb-1.5 block text-sm font-medium text-ink">
+          <label htmlFor="co-phone" className="mb-1.5 block text-sm font-medium text-navy">
             Phone Number (BD)
           </label>
           <input
@@ -264,7 +264,7 @@ function DeliveryDetailsForm({
         </div>
 
         <div>
-          <label htmlFor="co-address" className="mb-1.5 block text-sm font-medium text-ink">
+          <label htmlFor="co-address" className="mb-1.5 block text-sm font-medium text-navy">
             Address
           </label>
           <textarea
@@ -292,7 +292,7 @@ function DeliveryDetailsForm({
         />
 
         <div>
-          <label htmlFor="co-notes" className="mb-1.5 block text-sm font-medium text-ink">
+          <label htmlFor="co-notes" className="mb-1.5 block text-sm font-medium text-navy">
             Note <span className="font-normal text-fog">(optional)</span>
           </label>
           <textarea
@@ -666,7 +666,7 @@ export default function CheckoutClient() {
     const orderTotal = Number(order.totalAmount || total);
     const confirmPhone = order?.customer?.phone || normalizePhone(phone);
     return (
-      <main className="flex flex-1 items-center bg-sand-soft">
+      <main className="flex flex-1 items-center bg-canvas">
         <div className="mx-auto w-full max-w-xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
           <div className={`${cardClass} p-6 text-center sm:p-8`}>
             <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-green-100 text-green-700">
@@ -675,12 +675,12 @@ export default function CheckoutClient() {
             <p className="mt-5 text-xs font-semibold uppercase tracking-[0.2em] text-brand">
               Order confirmed
             </p>
-            <h1 className="mt-2 font-serif text-2xl font-semibold text-ink sm:text-3xl">
+            <h1 className="mt-2 font-serif text-2xl font-semibold text-navy sm:text-3xl">
               Order placed!
             </h1>
-            <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-smoke">
+            <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-slate">
               Thank you for shopping with Ruh Perfumes. We will call{" "}
-              <span className="font-semibold break-words text-ink">
+              <span className="font-semibold break-words text-navy">
                 {confirmPhone}
               </span>{" "}
               to confirm delivery.
@@ -689,18 +689,18 @@ export default function CheckoutClient() {
             <dl className="mt-6 divide-y divide-sand-line overflow-hidden rounded-2xl border border-sand-line bg-cream text-left text-sm">
               {orderId ? (
                 <div className="flex items-baseline justify-between gap-4 px-4 py-3">
-                  <dt className="text-smoke">Order ID</dt>
-                  <dd className="text-right font-semibold break-all text-ink">
+                  <dt className="text-slate">Order ID</dt>
+                  <dd className="text-right font-semibold break-all text-navy">
                     {orderId}
                   </dd>
                 </div>
               ) : null}
               <div className="flex items-baseline justify-between gap-4 px-4 py-3">
-                <dt className="text-smoke">Payment</dt>
-                <dd className="font-semibold text-ink">Cash on Delivery</dd>
+                <dt className="text-slate">Payment</dt>
+                <dd className="font-semibold text-navy">Cash on Delivery</dd>
               </div>
               <div className="flex items-baseline justify-between gap-4 px-4 py-3">
-                <dt className="text-smoke">Total</dt>
+                <dt className="text-slate">Total</dt>
                 <dd className="font-semibold tabular-nums text-brand">
                   ৳{orderTotal.toLocaleString()}
                 </dd>
@@ -727,17 +727,17 @@ export default function CheckoutClient() {
 
     if (!loadingCart && cartItems.length === 0) {
       return (
-        <main className="flex flex-1 flex-col bg-sand-soft">
+        <main className="flex flex-1 flex-col bg-canvas">
           <CheckoutHeader />
           <div className="mx-auto w-full max-w-xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
             <div className={`${cardClass} p-6 text-center sm:p-8`}>
               <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-brand-soft text-brand">
                 <ShoppingBag className="h-6 w-6" aria-hidden="true" />
               </span>
-              <h2 className="mt-5 font-serif text-xl font-semibold text-ink sm:text-2xl">
+              <h2 className="mt-5 font-serif text-xl font-semibold text-navy sm:text-2xl">
                 Your cart is empty
               </h2>
-              <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-smoke">
+              <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-slate">
                 Add a product to your cart and come back here to complete your
                 order.
               </p>
@@ -751,7 +751,7 @@ export default function CheckoutClient() {
     }
 
     return (
-      <main className="flex flex-1 flex-col bg-sand-soft">
+      <main className="flex flex-1 flex-col bg-canvas">
         <CheckoutHeader />
 
         <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
@@ -765,7 +765,7 @@ export default function CheckoutClient() {
                 {cartItems.length === 1 ? "item" : "items"})
               </StepHeading>
               {loadingCart ? (
-                <p className="mt-4 text-sm text-smoke">Loading cart…</p>
+                <p className="mt-4 text-sm text-slate">Loading cart…</p>
               ) : (
                 <ul className="mt-4 flex flex-col gap-3">
                   {cartLines.map((line) => (
@@ -782,11 +782,11 @@ export default function CheckoutClient() {
                         </div>
                       ) : null}
                       <div className="min-w-0 flex-1">
-                        <p className="line-clamp-2 text-sm font-semibold wrap-break-word text-ink sm:text-base">
+                        <p className="line-clamp-2 text-sm font-semibold wrap-break-word text-navy sm:text-base">
                           {line.name}
                         </p>
                         {line.size ? (
-                          <p className="text-xs text-smoke">Volume: {line.size}</p>
+                          <p className="text-xs text-slate">Volume: {line.size}</p>
                         ) : null}
                         {line.missing ? (
                           <span className="mt-1.5 inline-flex w-fit items-center rounded-full bg-red-100 px-2.5 py-1 text-xs font-medium text-red-700">
@@ -828,7 +828,7 @@ export default function CheckoutClient() {
                             </button>
                             <span
                               aria-live="polite"
-                              className="w-8 text-center text-sm font-semibold tabular-nums text-ink"
+                              className="w-8 text-center text-sm font-semibold tabular-nums text-navy"
                             >
                               {line.effectiveQty}
                             </span>
@@ -853,7 +853,7 @@ export default function CheckoutClient() {
                           </button>
                         </div>
                       </div>
-                      <span className="shrink-0 text-sm font-semibold tabular-nums text-ink">
+                      <span className="shrink-0 text-sm font-semibold tabular-nums text-navy">
                         ৳{line.lineTotal.toLocaleString()}
                       </span>
                     </li>
@@ -863,14 +863,14 @@ export default function CheckoutClient() {
 
               <dl className="mt-5 space-y-2.5 border-t border-sand-line pt-4 text-sm">
                 <div className="flex items-baseline justify-between gap-4">
-                  <dt className="text-smoke">Subtotal</dt>
-                  <dd className="text-right font-semibold wrap-break-word text-ink tabular-nums">
+                  <dt className="text-slate">Subtotal</dt>
+                  <dd className="text-right font-semibold wrap-break-word text-navy tabular-nums">
                     ৳{cartSubtotal.toLocaleString()}
                   </dd>
                 </div>
                 <div className="flex items-baseline justify-between gap-4">
-                  <dt className="text-smoke">Delivery charge</dt>
-                  <dd className="text-right font-semibold wrap-break-word text-ink tabular-nums">
+                  <dt className="text-slate">Delivery charge</dt>
+                  <dd className="text-right font-semibold wrap-break-word text-navy tabular-nums">
                     {deliveryArea ? (
                       `৳${deliveryCharge.toLocaleString()}`
                     ) : (
@@ -879,7 +879,7 @@ export default function CheckoutClient() {
                   </dd>
                 </div>
                 <div className="flex items-baseline justify-between gap-4 border-t border-sand-line pt-3">
-                  <dt className="text-base font-semibold text-ink sm:text-lg">
+                  <dt className="text-base font-semibold text-navy sm:text-lg">
                     Total (COD)
                     {!deliveryArea ? (
                       <span className="ml-1.5 text-xs font-normal text-fog">
@@ -889,7 +889,7 @@ export default function CheckoutClient() {
                   </dt>
                   <dd
                     className={`text-right font-semibold wrap-break-word text-lg tabular-nums sm:text-xl ${
-                      deliveryArea ? "text-brand" : "text-smoke"
+                      deliveryArea ? "text-brand" : "text-slate"
                     }`}
                   >
                     ৳{cartTotal.toLocaleString()}
@@ -925,17 +925,17 @@ export default function CheckoutClient() {
   }
   if (!paramProductId) {
     return (
-      <main className="flex flex-1 flex-col bg-sand-soft">
+      <main className="flex flex-1 flex-col bg-canvas">
         <CheckoutHeader />
         <div className="mx-auto w-full max-w-xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
           <div className={`${cardClass} p-6 text-center sm:p-8`}>
             <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-brand-soft text-brand">
               <ShoppingBag className="h-6 w-6" aria-hidden="true" />
             </span>
-            <h2 className="mt-5 font-serif text-xl font-semibold text-ink sm:text-2xl">
+            <h2 className="mt-5 font-serif text-xl font-semibold text-navy sm:text-2xl">
               No product selected
             </h2>
-            <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-smoke">
+            <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-slate">
               Start with Buy Now from a product page to check out.
             </p>
             <Link href="/products" className={`${pillLinkClass} mt-6`}>
@@ -948,7 +948,7 @@ export default function CheckoutClient() {
   }
 
   return (
-    <main className="flex flex-1 flex-col bg-sand-soft">
+    <main className="flex flex-1 flex-col bg-canvas">
       <CheckoutHeader />
 
       <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
@@ -985,14 +985,14 @@ export default function CheckoutClient() {
                   </div>
                 ) : null}
                 <div className="min-w-0 flex-1">
-                  <p className="line-clamp-2 text-sm font-semibold break-words text-ink sm:text-base">
+                  <p className="line-clamp-2 text-sm font-semibold break-words text-navy sm:text-base">
                     {displayName}
                   </p>
-                  <p className="mt-1 text-sm font-semibold tabular-nums text-smoke">
+                  <p className="mt-1 text-sm font-semibold tabular-nums text-slate">
                     ৳{unitPrice.toLocaleString()}
                   </p>
                   {!sizeMissing && chosenSize ? (
-                    <p className="mt-1 text-xs font-medium text-smoke">
+                    <p className="mt-1 text-xs font-medium text-slate">
                       Volume: {chosenSize}
                     </p>
                   ) : null}
@@ -1013,7 +1013,7 @@ export default function CheckoutClient() {
                       </button>
                       <span
                         aria-live="polite"
-                        className="w-10 text-center text-sm font-semibold tabular-nums text-ink"
+                        className="w-10 text-center text-sm font-semibold tabular-nums text-navy"
                       >
                         {clampedQty}
                       </span>
@@ -1060,14 +1060,14 @@ export default function CheckoutClient() {
 
             <dl className="mt-5 space-y-2.5 border-t border-sand-line pt-4 text-sm">
               <div className="flex items-baseline justify-between gap-4">
-                <dt className="text-smoke">Subtotal</dt>
-                <dd className="text-right font-semibold wrap-break-word text-ink tabular-nums">
+                <dt className="text-slate">Subtotal</dt>
+                <dd className="text-right font-semibold wrap-break-word text-navy tabular-nums">
                   ৳{subtotal.toLocaleString()}
                 </dd>
               </div>
               <div className="flex items-baseline justify-between gap-4">
-                <dt className="text-smoke">Delivery charge</dt>
-                <dd className="text-right font-semibold wrap-break-word text-ink tabular-nums">
+                <dt className="text-slate">Delivery charge</dt>
+                <dd className="text-right font-semibold wrap-break-word text-navy tabular-nums">
                   {deliveryArea ? (
                     `৳${deliveryCharge.toLocaleString()}`
                   ) : (
@@ -1076,7 +1076,7 @@ export default function CheckoutClient() {
                 </dd>
               </div>
               <div className="flex items-baseline justify-between gap-4 border-t border-sand-line pt-3">
-                <dt className="text-base font-semibold text-ink sm:text-lg">
+                <dt className="text-base font-semibold text-navy sm:text-lg">
                   Total (COD)
                   {!deliveryArea ? (
                     <span className="ml-1.5 text-xs font-normal text-fog">
@@ -1086,7 +1086,7 @@ export default function CheckoutClient() {
                 </dt>
                 <dd
                   className={`text-right font-semibold wrap-break-word text-lg tabular-nums sm:text-xl ${
-                    deliveryArea ? "text-brand" : "text-smoke"
+                    deliveryArea ? "text-brand" : "text-slate"
                   }`}
                 >
                   ৳{total.toLocaleString()}

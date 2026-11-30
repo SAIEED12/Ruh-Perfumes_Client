@@ -117,7 +117,7 @@ export function ActiveFilters({
           type="button"
           onClick={chip.remove}
           aria-label={`Remove filter: ${chip.label}`}
-          className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-line bg-white py-1.5 pr-2 pl-3 text-xs font-semibold text-ink transition-colors hover:border-brand hover:text-brand"
+          className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-line bg-white py-1.5 pr-2 pl-3 text-xs font-semibold text-navy transition-colors hover:border-brand hover:text-brand"
         >
           {chip.label}
           <X size={12} aria-hidden="true" />

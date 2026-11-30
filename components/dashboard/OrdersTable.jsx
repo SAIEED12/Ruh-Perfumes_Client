@@ -14,7 +14,7 @@ import { OrderDetailsModal } from "./OrderDetailsModal";
 import { OrderEditModal } from "./OrderEditModal";
 
 const iconButtonClassName =
-  "inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-smoke transition-colors outline-none hover:bg-brand-soft hover:text-brand focus-visible:ring-2 focus-visible:ring-brand/40 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-[#525252]";
+  "inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-slate transition-colors outline-none hover:bg-brand-soft hover:text-teal focus-visible:ring-2 focus-visible:ring-brand/40 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-slate";
 
 const statusStyles = {
   pending: "bg-stone-200 text-stone-700",
@@ -231,7 +231,7 @@ export function OrdersTable({
           onChange={handleQueryChange}
           placeholder="Search by order ID, name, or phone…"
           autoComplete="off"
-          className="w-full rounded-xl border border-line bg-white px-4 py-2.5 text-sm text-ink placeholder:text-fog outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 sm:max-w-sm"
+          className="w-full rounded-xl border border-line bg-white px-4 py-2.5 text-sm text-navy placeholder:text-fog outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 sm:max-w-sm"
         />
         <label htmlFor="orders-status" className="sr-only">
           Filter by status
@@ -240,7 +240,7 @@ export function OrdersTable({
           id="orders-status"
           value={statusValue}
           onChange={handleStatusChange}
-          className="w-full rounded-xl border border-line bg-white px-4 py-2.5 text-sm text-ink outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 sm:w-48"
+          className="w-full rounded-xl border border-line bg-white px-4 py-2.5 text-sm text-navy outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 sm:w-48"
         >
           <option value="all">All ({safeTotal})</option>
           {ORDER_STATUSES.map((status) => (
@@ -259,7 +259,7 @@ export function OrdersTable({
             value={date}
             onChange={handleDateChange}
             aria-label="Filter orders by date"
-            className="w-full rounded-xl border border-line bg-white px-4 py-2.5 text-sm text-ink outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 sm:w-42"
+            className="w-full rounded-xl border border-line bg-white px-4 py-2.5 text-sm text-navy outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 sm:w-42"
           />
           {date ? (
             <button
@@ -267,7 +267,7 @@ export function OrdersTable({
               onClick={clearDate}
               aria-label="Clear date filter"
               title="Clear date filter"
-              className="shrink-0 cursor-pointer rounded-full px-2 py-1 text-xs font-semibold text-smoke underline-offset-2 outline-none hover:text-brand hover:underline focus-visible:ring-2 focus-visible:ring-brand/40"
+              className="shrink-0 cursor-pointer rounded-full px-2 py-1 text-xs font-semibold text-slate underline-offset-2 outline-none hover:text-teal hover:underline focus-visible:ring-2 focus-visible:ring-brand/40"
             >
               Clear
             </button>
@@ -289,7 +289,7 @@ export function OrdersTable({
             <Download size={14} strokeWidth={2} />
             {isExporting ? "EXPORTING…" : "EXPORT CSV"}
           </button>
-          <p className="text-sm text-brand font-semibold">
+          <p className="text-sm text-teal font-semibold">
             Showing {start}–{end} of {safeTotal} orders
           </p>
         </div>
@@ -325,10 +325,10 @@ export function OrdersTable({
                       #{id.slice(-6).toUpperCase()}
                     </Table.Cell>
                     <Table.Cell>
-                      <span className="block font-semibold text-ink">
+                      <span className="block font-semibold text-navy">
                         {order.customer?.name ?? "—"}
                       </span>
-                      <span className="block text-xs text-smoke">
+                      <span className="block text-xs text-slate">
                         {order.customer?.phone ?? ""}
                       </span>
                     </Table.Cell>
@@ -338,7 +338,7 @@ export function OrdersTable({
                     <Table.Cell className="font-semibold">
                       ৳{Number(order.totalAmount ?? 0).toLocaleString()}
                     </Table.Cell>
-                    <Table.Cell className="text-smoke">
+                    <Table.Cell className="text-slate">
                       {new Date(order.createdAt).toLocaleTimeString("en-GB", {
                         hour: "2-digit",
                         minute: "2-digit",
@@ -387,7 +387,7 @@ export function OrdersTable({
                               ? "Cancel order"
                               : `Order is ${order.orderStatus}`
                           }
-                          className={`${iconButtonClassName} hover:bg-red-50 hover:text-brand`}
+                          className={`${iconButtonClassName} hover:bg-red-50 hover:text-teal`}
                         >
                           <Ban size={16} strokeWidth={1.75} />
                         </button>
@@ -402,7 +402,7 @@ export function OrdersTable({
       </Table>
 
       {rows.length === 0 ? (
-        <p className="mt-4 rounded-2xl border border-dashed border-line bg-white px-6 py-10 text-center text-sm text-smoke">
+        <p className="mt-4 rounded-2xl border border-dashed border-line bg-white px-6 py-10 text-center text-sm text-slate">
           No orders found. Try a different search or status filter.
         </p>
       ) : null}

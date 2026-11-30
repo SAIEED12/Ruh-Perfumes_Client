@@ -36,17 +36,17 @@ const AllCategoriesPage = async () => {
   const stats = buildCategoryStats(categories, sampleProducts);
 
   return (
-    <div className="bg-sand-soft">
+    <div className="bg-canvas">
       <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-        <h1 className="mb-2 font-serif text-3xl text-ink">Categories</h1>
-        <p className="mb-8 text-sm text-smoke font-semibold">
+        <h1 className="mb-2 font-serif text-3xl text-navy">Categories</h1>
+        <p className="mb-8 text-sm text-slate font-semibold">
           {categories.length === 0
             ? "No categories yet."
             : `${categories.length} ${categories.length === 1 ? "category" : "categories"}`}
         </p>
 
         {categories.length === 0 ? (
-          <p className="text-smoke">
+          <p className="text-slate">
             No categories found yet. Categories are created by the store owner.
           </p>
         ) : (
@@ -82,15 +82,15 @@ const AllCategoriesPage = async () => {
 
                   <div className="flex flex-col gap-3 p-6 md:p-8">
                     <div className="flex flex-wrap items-baseline justify-between gap-3">
-                      <h2 className="font-serif text-2xl text-ink">
+                      <h2 className="font-serif text-2xl text-navy">
                         <Link
                           href={categoryHref(parent)}
-                          className="text-ink no-underline hover:text-brand"
+                          className="text-navy no-underline hover:text-brand"
                         >
                           {parent.name}
                         </Link>
                       </h2>
-                      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-smoke">
+                      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate">
                         {parent.productCount ?? 0}{" "}
                         {(parent.productCount ?? 0) === 1 ? "product" : "products"}
                       </p>
@@ -102,7 +102,7 @@ const AllCategoriesPage = async () => {
                           <li key={sub.slug}>
                             <Link
                               href={subcategoryHref(parent, sub)}
-                              className="inline-flex items-center gap-2 rounded-full border border-line px-3.5 py-1.5 text-xs font-semibold text-ink no-underline transition-colors hover:border-brand hover:bg-brand-soft hover:text-brand"
+                              className="inline-flex items-center gap-2 rounded-full border border-line px-3.5 py-1.5 text-xs font-semibold text-navy no-underline transition-colors hover:border-brand hover:bg-brand-soft hover:text-brand"
                             >
                               {sub.name}
                               <span className="text-[10px] font-semibold text-fog">
@@ -113,7 +113,7 @@ const AllCategoriesPage = async () => {
                         ))}
                       </ul>
                     ) : (
-                      <p className="text-sm text-smoke">
+                      <p className="text-sm text-slate">
                         No sub-categories yet.
                       </p>
                     )}

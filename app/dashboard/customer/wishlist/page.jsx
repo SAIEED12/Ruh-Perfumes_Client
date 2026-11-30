@@ -49,10 +49,10 @@ const CustomerWishlistPage = async () => {
   return (
     <div>
       <div className="my-5 flex flex-wrap items-center justify-between gap-3">
-        <h1 className="truncate font-serif text-xl text-ink md:text-3xl">
+        <h1 className="truncate font-serif text-xl text-navy md:text-3xl">
           My Wishlist
         </h1>
-        <span className="rounded-full border border-line bg-white px-3 py-1.5 text-xs font-semibold text-smoke">
+        <span className="rounded-full border border-line bg-white px-3 py-1.5 text-xs font-semibold text-slate">
           {items.length} {items.length === 1 ? "item" : "items"}
         </span>
       </div>
@@ -65,7 +65,7 @@ const CustomerWishlistPage = async () => {
 
       {items.length === 0 && !loadError ? (
         <div className="rounded-2xl border border-dashed border-line bg-white px-6 py-10 text-center">
-          <p className="text-sm text-smoke">
+          <p className="text-sm text-slate">
             Your wishlist is empty. Tap the heart on any product to save it here.
           </p>
           <Link
@@ -84,7 +84,7 @@ const CustomerWishlistPage = async () => {
                 key={id}
                 className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-white transition-shadow hover:shadow-lg"
               >
-                <div className="relative aspect-square w-full overflow-hidden bg-mist">
+                <div className="relative aspect-square w-full overflow-hidden bg-mint">
                   {product.image ? (
                     <Image
                       src={product.image}
@@ -97,10 +97,10 @@ const CustomerWishlistPage = async () => {
                   ) : null}
                 </div>
                 <div className="flex flex-1 flex-col gap-2 p-5">
-                  <h2 className="line-clamp-1 text-base font-semibold text-ink">
+                  <h2 className="line-clamp-1 text-base font-semibold text-navy">
                     {product.name}
                   </h2>
-                  <span className="text-xl font-semibold text-brand">
+                  <span className="text-xl font-semibold text-teal">
                     ৳{Number(product.price).toLocaleString()}
                   </span>
                   <div className="mt-auto flex flex-col gap-2 pt-2">

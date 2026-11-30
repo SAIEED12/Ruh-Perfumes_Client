@@ -37,11 +37,11 @@ const AdminCustomersPage = async () => {
   return (
     <div>
       <div className="my-5 flex flex-wrap items-center justify-between gap-3">
-        <h1 className="truncate font-serif text-xl text-ink md:text-3xl">
+        <h1 className="truncate font-serif text-xl text-navy md:text-3xl">
           Customers
         </h1>
         <div className="flex flex-wrap gap-2 text-xs font-semibold">
-          <span className="rounded-full border border-line bg-white px-3 py-1.5 text-smoke">
+          <span className="rounded-full border border-line bg-white px-3 py-1.5 text-slate">
             {list.length} total
           </span>
         </div>

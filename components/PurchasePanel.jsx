@@ -96,7 +96,7 @@ const PurchasePanel = ({
   };
 
   const stepButton =
-    "inline-flex h-8 w-8 items-center justify-center text-ink transition-colors hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:text-ink";
+    "inline-flex h-8 w-8 items-center justify-center text-navy transition-colors hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:text-navy";
 
   const textAction =
     "inline-flex cursor-pointer items-center gap-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:cursor-wait disabled:opacity-60";
@@ -142,8 +142,8 @@ const PurchasePanel = ({
                     selected
                       ? "border-brand bg-brand-soft font-semibold text-brand ring-1 ring-brand"
                       : sizeError
-                        ? "border-brand/60 bg-white text-ink hover:border-brand"
-                        : "border-sand-line bg-white text-ink hover:border-brand/60"
+                        ? "border-brand/60 bg-white text-navy hover:border-brand"
+                        : "border-sand-line bg-white text-navy hover:border-brand/60"
                   }`}
                 >
                   {option}
@@ -175,7 +175,7 @@ const PurchasePanel = ({
               <Minus className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
             <span
-              className="w-8 text-center text-sm font-semibold tabular-nums text-ink"
+              className="w-8 text-center text-sm font-semibold tabular-nums text-navy"
               aria-live="polite"
             >
               {qty}
@@ -196,7 +196,7 @@ const PurchasePanel = ({
           <p className="text-[10px] font-semibold tracking-[0.14em] text-fog uppercase">
             Subtotal
           </p>
-          <p className="mt-1 text-base font-semibold tabular-nums text-ink">
+          <p className="mt-1 text-base font-semibold tabular-nums text-navy">
             ৳{subtotal.toLocaleString()}
           </p>
         </div>
@@ -208,7 +208,7 @@ const PurchasePanel = ({
           type="button"
           onClick={handleAddToCart}
           disabled={!inStock}
-          className="flex h-11 min-w-0 flex-1 cursor-pointer items-center justify-center rounded-lg border border-bordeaux px-4 text-xs font-bold tracking-[0.12em] text-bordeaux uppercase transition-[color,background-color,transform] duration-150 hover:bg-bordeaux hover:text-ivory active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent disabled:hover:text-bordeaux sm:h-12 sm:text-[13px]"
+          className="flex h-11 min-w-0 flex-1 cursor-pointer items-center justify-center rounded-lg border border-navy px-4 text-xs font-bold tracking-[0.12em] text-navy uppercase transition-[color,background-color,transform] duration-150 hover:bg-navy hover:text-ivory active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent disabled:hover:text-navy sm:h-12 sm:text-[13px]"
         >
           Add to Cart
         </button>
@@ -216,7 +216,7 @@ const PurchasePanel = ({
           type="button"
           onClick={handleBuyNow}
           disabled={!inStock || isBuying}
-          className="inline-flex h-11 min-w-0 flex-1 cursor-pointer items-center justify-center gap-2 rounded-lg border border-champagne bg-champagne px-4 text-center text-xs font-bold tracking-[0.12em] text-bordeaux uppercase shadow-sm shadow-bordeaux/10 transition-[background-color,transform] duration-150 hover:border-[#DCC08B] hover:bg-[#DCC08B] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne disabled:cursor-not-allowed disabled:opacity-50 sm:h-12 sm:text-[13px]"
+          className="inline-flex h-11 min-w-0 flex-1 cursor-pointer items-center justify-center gap-2 rounded-lg border border-teal bg-teal px-4 text-center text-xs font-bold tracking-[0.12em] text-white uppercase shadow-sm shadow-navy/10 transition-[background-color,transform] duration-150 hover:border-navy hover:bg-navy active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal disabled:cursor-not-allowed disabled:opacity-50 sm:h-12 sm:text-[13px]"
         >
           {isBuying ? (
             <>
@@ -234,7 +234,7 @@ const PurchasePanel = ({
         <button
           type="button"
           onClick={handleShare}
-          className={`${textAction} text-smoke hover:text-brand`}
+          className={`${textAction} text-slate hover:text-brand`}
         >
           <Share2 className="h-4 w-4" aria-hidden="true" />
           Share
@@ -246,7 +246,7 @@ const PurchasePanel = ({
           disabled={wishlistBusy}
           aria-pressed={wished}
           className={`${textAction} ${
-            wished ? "text-brand" : "text-smoke hover:text-brand"
+            wished ? "text-brand" : "text-slate hover:text-brand"
           }`}
         >
           <Heart

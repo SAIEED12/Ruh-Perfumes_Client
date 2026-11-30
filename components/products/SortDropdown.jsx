@@ -22,7 +22,7 @@ export function SortDropdown({ sort = DEFAULT_SORT }) {
     <div className="flex items-center gap-2">
       <label
         htmlFor="products-sort"
-        className="hidden shrink-0 text-xs font-semibold tracking-[0.08em] text-smoke uppercase sm:block"
+        className="hidden shrink-0 text-xs font-semibold tracking-[0.08em] text-slate uppercase sm:block"
       >
         Sort by
       </label>
@@ -30,7 +30,7 @@ export function SortDropdown({ sort = DEFAULT_SORT }) {
         id="products-sort"
         value={value}
         onChange={handleChange}
-        className="h-10 cursor-pointer rounded-xl border border-sand-line bg-sand-soft px-3 text-sm font-medium text-ink outline-none transition-colors hover:border-brand focus:border-brand focus:ring-2 focus:ring-brand/20"
+        className="h-10 cursor-pointer rounded-xl border border-sand-line bg-canvas px-3 text-sm font-medium text-navy outline-none transition-colors hover:border-brand focus:border-brand focus:ring-2 focus:ring-brand/20"
       >
         {SORT_OPTIONS.map((option) => (
           <option key={option.id} value={option.id}>

@@ -17,7 +17,7 @@ export default function ProductCard({ product, showCategory = false }) {
   const inStock = Number(product.stock ?? 1) > 0;
 
   return (
-    <article className="group flex min-w-0 flex-col rounded-xl border border-line bg-sand-soft p-2.5 transition-shadow hover:shadow-lg sm:p-3 gap-1">
+    <article className="group flex min-w-0 flex-col rounded-xl border border-line bg-canvas p-2.5 transition-shadow hover:shadow-lg sm:p-3 gap-1">
       <div className="relative aspect-square w-full overflow-hidden rounded-lg bg-mist ">
         {product.image && (
           <Image
@@ -43,7 +43,7 @@ export default function ProductCard({ product, showCategory = false }) {
         {showCategory ? (
           <p className="truncate text-[12px]  font-semibold text-fog capitalize">{cardLabel || " "}</p>
         ) : null}
-        <h2 className="text-sm line-clamp-1 font-bold text-ink sm:text-sm">
+        <h2 className="text-sm line-clamp-1 font-bold text-navy sm:text-sm">
           {product.name}
         </h2>
         {Number(product.ratingCount ?? 0) > 0 ? (
@@ -89,7 +89,7 @@ export const ProductGrid = ({ products = [], showCategory = false, emptyMessage 
     if (emptyState) return emptyState;
     return (
       <div className="rounded-2xl border border-dashed border-line bg-white px-6 py-10 text-center">
-        <p className="text-sm text-smoke">{emptyMessage}</p>
+        <p className="text-sm text-slate">{emptyMessage}</p>
       </div>
     );
   }

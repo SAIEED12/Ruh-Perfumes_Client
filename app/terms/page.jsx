@@ -31,13 +31,13 @@ const sections = [
 
 export default function TermsPage() {
   return (
-    <main className="flex flex-1 flex-col bg-ivory">
-      <header className="border-b border-line bg-sand-soft">
+    <main className="flex flex-1 flex-col bg-canvas">
+      <header className="border-b border-line bg-canvas">
         <div className="mx-auto w-full max-w-4xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
           <p className="eyebrow">Terms</p>
-          <h1 className="mt-3 font-serif text-4xl text-bordeaux sm:text-5xl">Terms of service</h1>
+          <h1 className="mt-3 font-serif text-4xl text-navy sm:text-5xl">Terms of service</h1>
           <div className="gold-rule mt-6 w-32" />
-          <p className="mt-6 max-w-2xl text-sm leading-7 text-smoke">
+          <p className="mt-6 max-w-2xl text-sm leading-7 text-slate">
             By ordering from {BRAND.name}, you agree to the terms below.
           </p>
         </div>
@@ -49,14 +49,14 @@ export default function TermsPage() {
             <section key={section.title} className="flex gap-5">
               <span className="font-serif text-2xl text-champagne">{String(index + 1).padStart(2, "0")}</span>
               <div>
-                <h2 className="font-serif text-xl text-bordeaux">{section.title}</h2>
-                <p className="mt-2 text-sm leading-7 text-smoke">{section.text}</p>
+                <h2 className="font-serif text-xl text-navy">{section.title}</h2>
+                <p className="mt-2 text-sm leading-7 text-slate">{section.text}</p>
               </div>
             </section>
           ))}
         </div>
-        <p className="mt-12 text-sm text-smoke">
-          For delivery details see <Link href="/shipping" className="text-bordeaux underline decoration-champagne underline-offset-4">shipping & delivery</Link>, and for damaged bottles see our <Link href="/return-policy" className="text-bordeaux underline decoration-champagne underline-offset-4">return policy</Link>.
+        <p className="mt-12 text-sm text-slate">
+          For delivery details see <Link href="/shipping" className="text-navy underline decoration-champagne underline-offset-4">shipping & delivery</Link>, and for damaged bottles see our <Link href="/return-policy" className="text-navy underline decoration-champagne underline-offset-4">return policy</Link>.
         </p>
       </div>
     </main>

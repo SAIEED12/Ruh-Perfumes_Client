@@ -17,9 +17,9 @@ const RATING_LABELS = {
 };
 
 const inputClassName =
-  "w-full rounded-xl border border-[#E5E5E5] bg-white px-4 py-3 text-sm text-[#1A1A1A] placeholder:text-[#8A8A8A] outline-none focus:border-brand focus:ring-2 focus:ring-brand/20";
+  "w-full rounded-xl border border-line bg-white px-4 py-3 text-sm text-navy placeholder:text-fog outline-none focus:border-brand focus:ring-2 focus:ring-brand/20";
 
-const labelClassName = "text-sm font-medium text-[#1A1A1A]";
+const labelClassName = "text-sm font-medium text-navy";
 
 export function ReviewForm({
   productId,
@@ -38,10 +38,10 @@ export function ReviewForm({
   if (!signedIn) {
     return (
       <div className="flex h-full flex-col items-center justify-center rounded-2xl border border-dashed border-sand-line bg-white p-6 text-center">
-        <p className="text-sm font-semibold text-ink">
+        <p className="text-sm font-semibold text-navy">
           Share your experience
         </p>
-        <p className="mt-1.5 max-w-sm text-xs leading-relaxed text-smoke">
+        <p className="mt-1.5 max-w-sm text-xs leading-relaxed text-slate">
           Sign in to rate {productName} and help other customers choose with
           confidence.
         </p>
@@ -79,10 +79,10 @@ export function ReviewForm({
 
   return (
     <div className="rounded-2xl border border-sand-line bg-white p-5 sm:p-6">
-      <h3 className="text-sm font-semibold text-ink">
+      <h3 className="text-sm font-semibold text-navy">
         {existing ? "Edit your review" : "Write a review"}
       </h3>
-      <p className="mt-1 text-xs leading-relaxed text-smoke">
+      <p className="mt-1 text-xs leading-relaxed text-slate">
         {existing
           ? "You already rated this product — update your rating or comment any time."
           : "Your review appears right away and helps other customers."}
@@ -107,7 +107,7 @@ export function ReviewForm({
               }}
               disabled={isPending}
             />
-            <span className="text-xs font-medium text-smoke">
+            <span className="text-xs font-medium text-slate">
               {rating ? RATING_LABELS[rating] : "Tap a star"}
             </span>
           </div>

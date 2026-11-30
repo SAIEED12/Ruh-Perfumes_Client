@@ -58,7 +58,7 @@ const FacetCheckbox = ({
       <span
         title={label}
         className={`min-w-0 flex-1 truncate text-left ${
-          muted ? "text-smoke" : "font-semibold text-ink"
+          muted ? "text-slate" : "font-semibold text-navy"
         }`}
       >
         {label}
@@ -193,7 +193,7 @@ export function CategoryAccordion({
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     aria-label={`${isOpen ? "Collapse" : "Expand"} ${category.name ?? slug}`}
-                    className="inline-flex h-8 w-6 shrink-0 cursor-pointer items-center justify-center rounded-md text-fog transition-colors hover:text-ink"
+                    className="inline-flex h-8 w-6 shrink-0 cursor-pointer items-center justify-center rounded-md text-fog transition-colors hover:text-navy"
                   >
                     <ChevronDown
                       size={14}

@@ -211,7 +211,7 @@ const ProductsDetailsPage = async ({ params }) => {
       {/* Breadcrumb */}
       <div className="mx-auto w-full max-w-7xl px-4 pt-8 sm:px-6 lg:px-8">
         <nav aria-label="Breadcrumb">
-          <ol className="flex flex-wrap items-center gap-1.5 text-sm text-smoke">
+          <ol className="flex flex-wrap items-center gap-1.5 text-sm text-slate">
             <li>
               <Link href="/" className="transition-colors hover:text-brand">
                 Home
@@ -230,7 +230,7 @@ const ProductsDetailsPage = async ({ params }) => {
             </li>
             <li
               aria-current="page"
-              className="max-w-[14rem] truncate font-medium text-ink sm:max-w-xs"
+              className="max-w-[14rem] truncate font-medium text-navy sm:max-w-xs"
             >
               {product.name}
             </li>
@@ -247,15 +247,16 @@ const ProductsDetailsPage = async ({ params }) => {
           </div>
 
           {/*  Info (right)  */}
-          <div className="flex flex-col gap-5 rounded-sm border border-line bg-paper p-5 sm:p-6 lg:sticky lg:top-24">
+          <div className="flex flex-col gap-5 rounded-xl border border-line bg-paper p-5 sm:p-6 lg:sticky lg:top-24">
             <div className="flex flex-col gap-3">
-              <h1 className="font-serif text-3xl leading-[1.15] text-bordeaux sm:text-4xl">
+              <p className="eyebrow">The collection · {product.brand ?? "Signature"}</p>
+              <h1 className="font-serif text-3xl leading-[1.15] text-navy sm:text-4xl">
                 {product.name}
               </h1>
 
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                 <StarRating value={reviewSummary.average} size={15} />
-                <span className="text-xs font-medium text-smoke">
+                <span className="text-xs font-medium text-slate">
                   {reviewSummary.total > 0
                     ? `${reviewSummary.average.toFixed(1)} (${reviewSummary.total} review${
                         reviewSummary.total === 1 ? "" : "s"
@@ -297,10 +298,10 @@ const ProductsDetailsPage = async ({ params }) => {
               sizes={sizes}
             />
 
-            <div className="rounded-sm border border-champagne/40 bg-cream p-4">
+            <div className="rounded-xl border border-champagne/40 bg-cream p-4">
               <p className="eyebrow font-bengali">কীভাবে পরবেন</p>
-              <h2 className="mt-2 font-serif text-lg text-bordeaux">How to wear it</h2>
-              <p className="mt-2 text-sm leading-relaxed text-smoke">
+              <h2 className="mt-2 font-serif text-lg text-navy">How to wear it</h2>
+              <p className="mt-2 text-sm leading-relaxed text-slate">
                 Apply to clean skin at the pulse points — wrist, collarbone and
                 behind the ears. Start with one spray; a fragrance changes as it
                 settles, and less is often more.
@@ -310,12 +311,12 @@ const ProductsDetailsPage = async ({ params }) => {
             {/* Categories — same spot as the reference, right under the actions */}
             {categoryLinks.length > 0 ? (
               <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-1 border-t border-sand-line pt-4 text-sm">
-                <span className="font-semibold text-ink">Categories:</span>
+                <span className="font-semibold text-navy">Categories:</span>
                 {categoryLinks.map((entry, index) => (
                   <Link
                     key={entry.href}
                     href={entry.href}
-                    className="text-smoke transition-colors hover:text-brand"
+                    className="text-slate transition-colors hover:text-brand"
                   >
                     {entry.label}
                     {index < categoryLinks.length - 1 ? "," : ""}
@@ -331,14 +332,14 @@ const ProductsDetailsPage = async ({ params }) => {
                   key={title}
                   className="flex items-center gap-3 py-3 text-left first:pt-0 last:pb-0 sm:flex-col sm:items-center sm:gap-1.5 sm:px-3 sm:py-0 sm:text-center"
                 >
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-sand-line bg-white text-[#6b5b33]">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-sand-line bg-white text-navy">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <span className="flex flex-col sm:items-center">
-                    <span className="text-xs font-semibold text-ink">
+                    <span className="text-xs font-semibold text-navy">
                       {title}
                     </span>
-                    <span className="text-xs text-smoke">{note}</span>
+                    <span className="text-xs text-slate">{note}</span>
                   </span>
                 </li>
               ))}
@@ -351,15 +352,15 @@ const ProductsDetailsPage = async ({ params }) => {
       {description || policies.length > 0 ? (
         <section
           aria-label="Product information"
-          className="border-y border-sand-line bg-sand-soft"
+          className="border-y border-sand-line bg-canvas"
         >
           <div className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 sm:py-14 lg:px-8">
             {description ? (
               <div className="rounded-3xl border border-sand-line bg-white p-6 sm:p-8">
-                <h2 className="font-serif text-md text-ink font-semibold">
+                <h2 className="font-serif text-md text-navy font-semibold">
                   Description
                 </h2>
-                <p className="mt-4 max-w-3xl text-sm whitespace-pre-line text-smoke">
+                <p className="mt-4 max-w-3xl text-sm whitespace-pre-line text-slate">
                   {description}
                 </p>
               </div>
@@ -378,7 +379,7 @@ const ProductsDetailsPage = async ({ params }) => {
                       key={policy.field}
                       className="rounded-2xl border border-sand-line bg-white p-5 sm:p-6"
                     >
-                      <h3 className="flex items-center gap-2.5 text-xs font-bold text-ink uppercase">
+                      <h3 className="flex items-center gap-2.5 text-xs font-bold text-navy uppercase">
                         {Icon ? (
                           <span
                             className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-soft text-brand"
@@ -389,7 +390,7 @@ const ProductsDetailsPage = async ({ params }) => {
                         ) : null}
                         {policy.title}
                       </h3>
-                      <p className="mt-3 text-sm leading-relaxed whitespace-pre-line text-smoke">
+                      <p className="mt-3 text-sm leading-relaxed whitespace-pre-line text-slate">
                         {policy.content}
                       </p>
                     </div>

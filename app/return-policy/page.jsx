@@ -39,13 +39,13 @@ const exceptions = [
 
 export default function ReturnPolicyPage() {
   return (
-    <main className="flex flex-1 flex-col bg-ivory">
-      <header className="border-b border-line bg-sand-soft">
+    <main className="flex flex-1 flex-col bg-canvas">
+      <header className="border-b border-line bg-canvas">
         <div className="mx-auto w-full max-w-5xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
           <p className="eyebrow font-bengali">রিটার্ন নীতি</p>
-          <h1 className="mt-3 font-serif text-4xl text-bordeaux sm:text-5xl">Return policy</h1>
+          <h1 className="mt-3 font-serif text-4xl text-navy sm:text-5xl">Return policy</h1>
           <div className="gold-rule mt-6 w-32" />
-          <p className="mt-6 max-w-2xl text-sm leading-7 text-smoke">
+          <p className="mt-6 max-w-2xl text-sm leading-7 text-slate">
             Fragrance is personal, and sealed bottles are final sale. If something
             arrives damaged or wrong, we will put it right.
           </p>
@@ -56,16 +56,16 @@ export default function ReturnPolicyPage() {
         <div className="grid gap-10 md:grid-cols-2">
           <section>
             <div className="flex items-center gap-3">
-              <PackageOpen size={22} className="text-rose" />
-              <h2 className="font-serif text-2xl text-bordeaux">If your order is damaged</h2>
+              <PackageOpen size={22} className="text-teal" />
+              <h2 className="font-serif text-2xl text-navy">If your order is damaged</h2>
             </div>
             <ol className="mt-6 space-y-6">
               {steps.map((step, index) => (
                 <li key={step.title} className="flex gap-4">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-champagne font-serif text-bordeaux">{index + 1}</span>
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-champagne font-serif text-navy">{index + 1}</span>
                   <div>
-                    <h3 className="font-serif text-lg text-bordeaux">{step.title}</h3>
-                    <p className="mt-1 text-sm leading-relaxed text-smoke">{step.text}</p>
+                    <h3 className="font-serif text-lg text-navy">{step.title}</h3>
+                    <p className="mt-1 text-sm leading-relaxed text-slate">{step.text}</p>
                   </div>
                 </li>
               ))}
@@ -74,26 +74,26 @@ export default function ReturnPolicyPage() {
 
           <section>
             <div className="flex items-center gap-3">
-              <XCircle size={22} className="text-rose" />
-              <h2 className="font-serif text-2xl text-bordeaux">What we cannot accept</h2>
+              <XCircle size={22} className="text-teal" />
+              <h2 className="font-serif text-2xl text-navy">What we cannot accept</h2>
             </div>
             <ul className="mt-6 space-y-4">
               {exceptions.map((item) => (
-                <li key={item.title} className="rounded-sm border border-line bg-paper p-5">
-                  <h3 className="font-serif text-lg text-bordeaux">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-smoke">{item.text}</p>
+                <li key={item.title} className="rounded-xl border border-line bg-paper p-5">
+                  <h3 className="font-serif text-lg text-navy">{item.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate">{item.text}</p>
                 </li>
               ))}
             </ul>
           </section>
         </div>
 
-        <div className="mt-12 flex flex-col gap-5 rounded-sm border border-champagne/40 bg-sand-soft p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+        <div className="mt-12 flex flex-col gap-5 rounded-xl border border-champagne/40 bg-canvas p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
           <div className="flex items-start gap-4">
-            <ShieldAlert size={22} className="mt-0.5 shrink-0 text-rose" />
+            <ShieldAlert size={22} className="mt-0.5 shrink-0 text-teal" />
             <div>
-              <h2 className="font-serif text-xl text-bordeaux">Not sure before you buy?</h2>
-              <p className="mt-1 text-sm text-smoke">
+              <h2 className="font-serif text-xl text-navy">Not sure before you buy?</h2>
+              <p className="mt-1 text-sm text-slate">
                 Ask us about the notes and how a fragrance wears. We would rather
                 help you choose well than process a return.
               </p>
@@ -101,8 +101,8 @@ export default function ReturnPolicyPage() {
           </div>
           <Link href="/contact" className="btn-gold shrink-0">Contact us</Link>
         </div>
-        <p className="mt-6 text-xs text-smoke">
-          Questions about delivery charges? See <Link href="/shipping" className="text-bordeaux underline decoration-champagne underline-offset-4">shipping & delivery</Link> or email {CONTACT.email}.
+        <p className="mt-6 text-xs text-slate">
+          Questions about delivery charges? See <Link href="/shipping" className="text-navy underline decoration-champagne underline-offset-4">shipping & delivery</Link> or email {CONTACT.email}.
         </p>
       </div>
     </main>

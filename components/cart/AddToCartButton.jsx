@@ -14,6 +14,7 @@ export function AddToCartButton({
   image = "",
   stock = 1,
   iconOnly = false,
+  outline = false,
   sizes = [],
 }) {
   const router = useRouter();
@@ -76,7 +77,9 @@ export function AddToCartButton({
       onClick={handleClick}
       disabled={!inStock}
       aria-live="polite"
-      className="block w-full cursor-pointer rounded-md border bg-ink  px-4 py-2.5 text-center text-xs font-semibold uppercase tracking-[0.08em] text-white transition-colors hover:bg-ink/80 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent disabled:hover:text-ink sm:py-1"
+      className={outline
+        ? "block w-full cursor-pointer rounded-full border border-ink bg-transparent px-4 py-2.5 text-center text-[10px] font-semibold tracking-[0.12em] text-ink uppercase transition-colors hover:bg-ink hover:text-white disabled:cursor-not-allowed disabled:opacity-50 sm:py-2.5"
+        : "block w-full cursor-pointer rounded-md border bg-ink px-4 py-2.5 text-center text-xs font-semibold uppercase tracking-[0.08em] text-white transition-colors hover:bg-ink/80 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent disabled:hover:text-navy sm:py-1"}
     >
       {!inStock
         ? "Out of Stock"

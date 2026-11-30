@@ -14,8 +14,8 @@ export function EmptyProductsState({ searchText = "" }) {
 
   return (
     <div className="rounded-2xl border border-dashed border-line bg-white px-6 py-14 text-center">
-      <p className="font-serif text-xl text-ink">No products found</p>
-      <p className="mx-auto mt-2 max-w-md text-sm text-smoke">
+      <p className="font-serif text-xl text-navy">No products found</p>
+      <p className="mx-auto mt-2 max-w-md text-sm text-slate">
         {searchText
           ? `Nothing matches “${searchText}” with the current filters.`
           : "Nothing matches the selected filters. Try removing a few of them."}

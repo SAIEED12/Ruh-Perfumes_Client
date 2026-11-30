@@ -7,18 +7,18 @@ import { useId } from "react";
 // with an empty product catalog.
 
 const PALETTES = {
-  "hero-1": { bg: "#4A1224", deep: "#211318", glow: "#C9A46A", glass: "#9B4056", petal: "#F3E3E3" },
-  "hero-2": { bg: "#341021", deep: "#1B0E14", glow: "#C9A46A", glass: "#7A3A2A", petal: "#E8C9A0" },
-  "hero-3": { bg: "#F3E3E3", deep: "#C9A46A", glow: "#FFFFFF", glass: "#9B4056", petal: "#FBF7F2" },
-  floral: { bg: "#5A1B33", deep: "#2A0F1C", glow: "#D9A9B4", glass: "#9B4056", petal: "#F3E3E3" },
-  "oud-woody": { bg: "#2A1420", deep: "#150B10", glow: "#C9A46A", glass: "#6E382C", petal: "#B98A5E" },
-  fresh: { bg: "#E9E2D8", deep: "#9C8B76", glow: "#FFFFFF", glass: "#9B4056", petal: "#FBF7F2" },
-  "sweet-gourmand": { bg: "#5B2530", deep: "#2A1118", glow: "#D9A05B", glass: "#A8543C", petal: "#F1D9BE" },
-  "musk-attar": { bg: "#3A1F2C", deep: "#1B1017", glow: "#C9A46A", glass: "#8A5B4B", petal: "#EADFD4" },
-  bakhoor: { bg: "#24131C", deep: "#120A0F", glow: "#B9783B", glass: "#6B3B2C", petal: "#C9A46A" },
-  story: { bg: "#4A1224", deep: "#211318", glow: "#C9A46A", glass: "#9B4056", petal: "#F3E3E3" },
-  login: { bg: "#3D1022", deep: "#1A0C13", glow: "#C9A46A", glass: "#9B4056", petal: "#F3E3E3" },
-  signup: { bg: "#F3E3E3", deep: "#C9A46A", glow: "#FFFFFF", glass: "#9B4056", petal: "#FBF7F2" },
+  "hero-1": { bg: "#1A1714", deep: "#0E0C0A", glow: "#C8912F", glass: "#8A5F14", petal: "#E8DCCB" },
+  "hero-2": { bg: "#2C1B12", deep: "#1A1714", glow: "#C8912F", glass: "#8A5F14", petal: "#E0C9A6" },
+  "hero-3": { bg: "#E8DCCB", deep: "#C8912F", glow: "#FFFFFF", glass: "#1A1714", petal: "#FBF7F0" },
+  floral: { bg: "#3A2018", deep: "#1A1714", glow: "#D9A87A", glass: "#8A5F14", petal: "#E8DCCB" },
+  "oud-woody": { bg: "#241812", deep: "#120E0A", glow: "#C8912F", glass: "#6B4520", petal: "#C9A878" },
+  fresh: { bg: "#F5EDE1", deep: "#A68C6A", glow: "#FFFFFF", glass: "#8A5F14", petal: "#FBF7F0" },
+  "sweet-gourmand": { bg: "#3A2418", deep: "#1A1714", glow: "#D9A05B", glass: "#8A5F14", petal: "#E8DCCB" },
+  "musk-attar": { bg: "#2C2018", deep: "#1A1714", glow: "#C8912F", glass: "#8A5F14", petal: "#E8DCCB" },
+  bakhoor: { bg: "#1A1410", deep: "#0E0C0A", glow: "#B9783B", glass: "#6B4520", petal: "#C8912F" },
+  story: { bg: "#1A1714", deep: "#0E0C0A", glow: "#C8912F", glass: "#8A5F14", petal: "#E8DCCB" },
+  login: { bg: "#1A1714", deep: "#0E0C0A", glow: "#C8912F", glass: "#8A5F14", petal: "#E8DCCB" },
+  signup: { bg: "#E8DCCB", deep: "#C8912F", glow: "#FFFFFF", glass: "#1A1714", petal: "#FBF7F0" },
 };
 
 const PETALS = [
@@ -64,9 +64,9 @@ export default function BrandArt({ variant = "hero-1", className = "", alt = "" 
           <stop offset="100%" stopColor={p.glass} stopOpacity="0.6" />
         </linearGradient>
         <linearGradient id={cap} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#F3DFB8" />
+          <stop offset="0%" stopColor="#F1D9A8" />
           <stop offset="50%" stopColor={p.glow} />
-          <stop offset="100%" stopColor="#8C6A38" />
+          <stop offset="100%" stopColor="#8A5F14" />
         </linearGradient>
       </defs>
 

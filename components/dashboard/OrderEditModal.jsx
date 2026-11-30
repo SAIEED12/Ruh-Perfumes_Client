@@ -26,10 +26,10 @@ const statusStyles = {
 };
 
 const inputClassName =
-  "w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-fog outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 disabled:opacity-60";
+  "w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm text-navy placeholder:text-fog outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 disabled:opacity-60";
 
 const labelClassName =
-  "mb-1.5 block text-xs font-semibold tracking-[0.08em] text-smoke uppercase";
+  "mb-1.5 block text-xs font-semibold tracking-[0.08em] text-slate uppercase";
 
 const toAmount = (value) => {
   const amount = Number(value);
@@ -328,17 +328,17 @@ export function OrderEditModal({ order, isOpen, onOpenChange }) {
       >
         <Modal.Container placement="auto">
           <Modal.Dialog className="max-h-[90vh] overflow-y-auto rounded-2xl border border-line bg-white shadow-xl shadow-black/10 sm:max-w-2xl">
-            <Modal.CloseTrigger className="rounded-full text-fog transition-colors hover:bg-mist hover:text-ink" />
+            <Modal.CloseTrigger className="rounded-full text-fog transition-colors hover:bg-mint-soft hover:text-navy" />
 
             <Modal.Header className="border-b border-line px-6 py-5">
-              <p className="text-[11px] font-semibold tracking-[0.15em] text-brand uppercase">
+              <p className="text-[11px] font-semibold tracking-[0.15em] text-teal uppercase">
                 Order #{orderId.slice(-6).toUpperCase()}
               </p>
               <div className="mt-2 flex flex-wrap items-center gap-3">
                 <Modal.Icon className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand text-white">
                   <Pencil className="size-5" strokeWidth={1.75} />
                 </Modal.Icon>
-                <Modal.Heading className="font-serif text-2xl text-ink">
+                <Modal.Heading className="font-serif text-2xl text-navy">
                   Edit order
                 </Modal.Heading>
                 <span
@@ -347,7 +347,7 @@ export function OrderEditModal({ order, isOpen, onOpenChange }) {
                   {order.orderStatus}
                 </span>
               </div>
-              <p className="mt-2 text-sm leading-5 text-smoke font-semibold">
+              <p className="mt-2 text-sm leading-5 text-slate font-semibold">
                 Placed on {placedText}
               </p>
             </Modal.Header>
@@ -407,7 +407,7 @@ export function OrderEditModal({ order, isOpen, onOpenChange }) {
                 </h4>
                 <ul className="mt-3 space-y-3">
                   {items.length === 0 ? (
-                    <li className="rounded-xl border border-dashed border-line px-4 py-6 text-center text-sm text-smoke">
+                    <li className="rounded-xl border border-dashed border-line px-4 py-6 text-center text-sm text-slate">
                       No items. Search below to add products.
                     </li>
                   ) : null}
@@ -428,13 +428,13 @@ export function OrderEditModal({ order, isOpen, onOpenChange }) {
                               className="h-12 w-12 shrink-0 rounded-lg object-cover"
                             />
                           ) : (
-                            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-mist text-fog">
+                            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-mint text-fog">
                               <Package size={18} strokeWidth={1.75} />
                             </span>
                           )}
                           <div className="min-w-0 flex-1">
-                            <p className="truncate text-sm font-semibold text-ink">{item.title}</p>
-                            <p className="text-xs text-smoke">
+                            <p className="truncate text-sm font-semibold text-navy">{item.title}</p>
+                            <p className="text-xs text-slate">
                               ৳{item.unitPrice.toLocaleString()} each
                             </p>
                             <div className="mt-2 flex flex-wrap items-start gap-3">
@@ -453,7 +453,7 @@ export function OrderEditModal({ order, isOpen, onOpenChange }) {
                                   placeholder="Optional"
                                   disabled={isPending}
                                   autoComplete="off"
-                                  className="w-36 rounded-xl border border-line bg-white px-3 py-2 text-sm text-ink placeholder:text-fog outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 disabled:opacity-60"
+                                  className="w-36 rounded-xl border border-line bg-white px-3 py-2 text-sm text-navy placeholder:text-fog outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 disabled:opacity-60"
                                 />
                               </div>
                               <div className="flex flex-col">
@@ -471,7 +471,7 @@ export function OrderEditModal({ order, isOpen, onOpenChange }) {
                                   value={item.quantity}
                                   onChange={(e) => updateItem(item.key, { quantity: e.target.value })}
                                   disabled={isPending}
-                                  className="w-20 rounded-xl border border-line bg-white px-3 py-2 text-sm text-ink outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 disabled:opacity-60"
+                                  className="w-20 rounded-xl border border-line bg-white px-3 py-2 text-sm text-navy outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 disabled:opacity-60"
                                 />
                               </div>
                             </div>
@@ -489,7 +489,7 @@ export function OrderEditModal({ order, isOpen, onOpenChange }) {
                                       className={`cursor-pointer rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors outline-none focus-visible:ring-2 focus-visible:ring-brand/40 disabled:cursor-not-allowed disabled:opacity-60 ${
                                         isActive
                                           ? "border-brand bg-brand text-white"
-                                          : "border-line bg-white text-smoke hover:border-brand hover:bg-brand-soft hover:text-brand"
+                                          : "border-line bg-white text-slate hover:border-brand hover:bg-brand-soft hover:text-teal"
                                       }`}
                                     >
                                       {size}
@@ -500,7 +500,7 @@ export function OrderEditModal({ order, isOpen, onOpenChange }) {
                             ) : null}
                           </div>
                           <div className="flex shrink-0 flex-col items-end gap-2">
-                            <p className="text-sm font-semibold text-ink">
+                            <p className="text-sm font-semibold text-navy">
                               ৳{lineTotal.toLocaleString()}
                             </p>
                             <button
@@ -509,7 +509,7 @@ export function OrderEditModal({ order, isOpen, onOpenChange }) {
                               disabled={isPending}
                               aria-label={`Remove ${item.title} from order`}
                               title="Remove item"
-                              className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-fog transition-colors outline-none hover:bg-red-50 hover:text-brand focus-visible:ring-2 focus-visible:ring-brand/40 disabled:cursor-not-allowed disabled:opacity-40"
+                              className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-fog transition-colors outline-none hover:bg-red-50 hover:text-teal focus-visible:ring-2 focus-visible:ring-brand/40 disabled:cursor-not-allowed disabled:opacity-40"
                             >
                               <Trash2 size={15} strokeWidth={1.75} />
                             </button>
@@ -520,7 +520,7 @@ export function OrderEditModal({ order, isOpen, onOpenChange }) {
                   })}
                 </ul>
 
-                <div className="mt-3 rounded-xl border border-dashed border-line bg-[#FAFAFA] p-3">
+                <div className="mt-3 rounded-xl border border-dashed border-line bg-canvas p-3">
                   <label htmlFor="order-edit-product-search" className="sr-only">
                     Search products to add
                   </label>
@@ -536,7 +536,7 @@ export function OrderEditModal({ order, isOpen, onOpenChange }) {
                       placeholder="Search products to add…"
                       autoComplete="off"
                       disabled={isPending}
-                      className="w-full rounded-xl border border-line bg-white py-2.5 pl-9 pr-3 text-sm text-ink placeholder:text-fog outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 disabled:opacity-60"
+                      className="w-full rounded-xl border border-line bg-white py-2.5 pl-9 pr-3 text-sm text-navy placeholder:text-fog outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 disabled:opacity-60"
                     />
                   </div>
                   {searchText.trim().length < MIN_SEARCH_LENGTH ? (
@@ -546,7 +546,7 @@ export function OrderEditModal({ order, isOpen, onOpenChange }) {
                   ) : isSearching ? (
                     <p className="mt-2 text-xs text-fog">Searching…</p>
                   ) : searchError ? (
-                    <p role="alert" className="mt-2 text-xs text-brand">
+                    <p role="alert" className="mt-2 text-xs text-teal">
                       {searchError}
                     </p>
                   ) : searchResults.length === 0 ? (
@@ -574,20 +574,20 @@ export function OrderEditModal({ order, isOpen, onOpenChange }) {
                                   className="h-9 w-9 shrink-0 rounded-lg object-cover"
                                 />
                               ) : (
-                                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-mist text-fog">
+                                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-mint text-fog">
                                   <Package size={16} strokeWidth={1.75} />
                                 </span>
                               )}
                               <span className="min-w-0 flex-1">
-                                <span className="block truncate text-sm font-semibold text-ink">
+                                <span className="block truncate text-sm font-semibold text-navy">
                                   {product.title || product.name || "Untitled product"}
                                 </span>
-                                <span className="block text-xs text-smoke">
+                                <span className="block text-xs text-slate">
                                   ৳{toAmount(product.price).toLocaleString()} · stock{" "}
                                   {Number(product.stock ?? 0)}
                                 </span>
                               </span>
-                              <span className="shrink-0 text-[11px] font-semibold tracking-[0.08em] text-brand">
+                              <span className="shrink-0 text-[11px] font-semibold tracking-[0.08em] text-teal">
                                 {alreadyAdded ? "+1 QTY" : "ADD"}
                               </span>
                             </button>
@@ -660,13 +660,13 @@ export function OrderEditModal({ order, isOpen, onOpenChange }) {
                 </div>
               </section>
 
-              <dl className="space-y-2 rounded-xl bg-[#FAFAFA] p-4 text-sm">
+              <dl className="space-y-2 rounded-xl bg-canvas p-4 text-sm">
                 <div className="flex items-baseline justify-between gap-4">
-                  <dt className="text-smoke">Subtotal</dt>
+                  <dt className="text-slate">Subtotal</dt>
                   <dd className="font-semibold">৳{subtotal.toLocaleString()}</dd>
                 </div>
                 <div className="flex items-baseline justify-between gap-4">
-                  <dt className="text-smoke">Delivery</dt>
+                  <dt className="text-slate">Delivery</dt>
                   <dd className="font-semibold">৳{safeDelivery.toLocaleString()}</dd>
                 </div>
                 <div className="flex items-center justify-between gap-4 border-t border-line pt-2">
@@ -674,7 +674,7 @@ export function OrderEditModal({ order, isOpen, onOpenChange }) {
                     <label htmlFor={`order-edit-total-${orderId}`}>Total</label>
                   </dt>
                   <dd className="flex items-center gap-1.5">
-                    <span className="text-sm font-semibold text-smoke">৳</span>
+                    <span className="text-sm font-semibold text-slate">৳</span>
                     <input
                       id={`order-edit-total-${orderId}`}
                       type="number"
@@ -683,13 +683,13 @@ export function OrderEditModal({ order, isOpen, onOpenChange }) {
                       value={totalOverride ?? String(calculatedTotal)}
                       onChange={(e) => setTotalOverride(e.target.value)}
                       disabled={isPending}
-                      className="w-32 rounded-xl border border-line bg-white px-3 py-2 text-right text-base font-semibold text-brand outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 disabled:opacity-60"
+                      className="w-32 rounded-xl border border-line bg-white px-3 py-2 text-right text-base font-semibold text-teal outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 disabled:opacity-60"
                     />
                   </dd>
                 </div>
               </dl>
               {totalOverride !== null && overrideInvalid ? (
-                <p role="alert" className="flex justify-end text-xs text-brand">
+                <p role="alert" className="flex justify-end text-xs text-teal">
                   Enter a valid total of ৳0 or more.
                 </p>
               ) : isAdjusted ? (
@@ -699,7 +699,7 @@ export function OrderEditModal({ order, isOpen, onOpenChange }) {
                     type="button"
                     onClick={() => setTotalOverride(null)}
                     disabled={isPending}
-                    className="cursor-pointer font-semibold text-brand underline-offset-2 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-brand/40 disabled:cursor-not-allowed disabled:opacity-60"
+                    className="cursor-pointer font-semibold text-teal underline-offset-2 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-brand/40 disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     Reset
                   </button>
@@ -707,16 +707,16 @@ export function OrderEditModal({ order, isOpen, onOpenChange }) {
               ) : null}
             </Modal.Body>
 
-            <Modal.Footer className="border-t border-line bg-[#FAFAFA] px-6 py-4">
+            <Modal.Footer className="border-t border-line bg-canvas px-6 py-4">
               {error ? (
-                <p role="alert" className="mr-auto text-sm text-brand">
+                <p role="alert" className="mr-auto text-sm text-teal">
                   {error}
                 </p>
               ) : null}
               <Button
                 onPress={() => handleOpenChange(false)}
                 isDisabled={isPending}
-                className="cursor-pointer rounded-full border border-line bg-transparent px-4 py-2 text-xs font-semibold tracking-[0.12em] text-[#1A1A1A] transition-colors hover:border-brand hover:bg-brand-soft hover:text-brand disabled:cursor-not-allowed disabled:opacity-60"
+                className="cursor-pointer rounded-full border border-line bg-transparent px-4 py-2 text-xs font-semibold tracking-[0.12em] text-navy transition-colors hover:border-brand hover:bg-brand-soft hover:text-teal disabled:cursor-not-allowed disabled:opacity-60"
               >
                 CANCEL
               </Button>

@@ -9,10 +9,10 @@ export const metadata = {
 
 export default function NotFound() {
   return (
-    <main className="flex flex-1 items-center justify-center bg-ivory px-4 py-16">
-      <div className="relative w-full max-w-2xl overflow-hidden rounded-sm border border-champagne/30">
+    <main className="flex flex-1 items-center justify-center bg-canvas px-4 py-16">
+      <div className="relative w-full max-w-2xl overflow-hidden rounded-xl border border-champagne/30">
         <BrandArt variant="bakhoor" className="absolute inset-0 h-full w-full opacity-60" alt="" />
-        <div className="absolute inset-0 bg-bordeaux/75" />
+        <div className="absolute inset-0 bg-navy/75" />
         <div className="relative px-6 py-14 text-center sm:px-12">
           <p className="eyebrow">404 — Page not found</p>
           <h1 className="mt-4 font-serif text-4xl text-ivory sm:text-5xl">
@@ -24,7 +24,7 @@ export default function NotFound() {
           </p>
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <Link href="/" className="btn-gold">Back to the house</Link>
-            <Link href="/products" className="inline-flex items-center justify-center rounded-full border border-champagne/60 px-6 py-3 text-xs font-semibold tracking-[0.14em] text-ivory uppercase no-underline transition-colors hover:bg-champagne hover:text-bordeaux">
+            <Link href="/products" className="inline-flex items-center justify-center rounded-full border border-champagne/60 px-6 py-3 text-xs font-semibold tracking-[0.14em] text-ivory uppercase no-underline transition-colors hover:bg-champagne hover:text-navy">
               Explore fragrances
             </Link>
           </div>

@@ -6,39 +6,52 @@
 @import "swiper/css/navigation";
 
 @theme {
-  /* Type — Cormorant Garamond for display, Jost for UI, Hind Siliguri for Bengali */
+  /* Type — Bodoni Moda for display, Jost for UI, Hind Siliguri for Bengali */
   --font-sans: var(--font-jost);
-  --font-serif: var(--font-cormorant);
+  --font-serif: var(--font-bodoni);
+  --font-display: var(--font-bodoni);
   --font-bengali: var(--font-hind);
 
-  /* Ruh Perfumes — Oud Rose + Champagne */
-  --color-bordeaux: #4a1224;
-  --color-rose: #9b4056;
-  --color-champagne: #c9a46a;
-  --color-blush: #f3e3e3;
-  --color-ivory: #fbf7f2;
-  --color-ink: #211318;
-
-  /* Legacy token names kept so all commerce components inherit the new look */
-  --color-brand: #9b4056;
-  --color-brand-mid: #7b2f43;
-  --color-brand-dark: #4a1224;
-  --color-brand-ink: #211318;
-  --color-brand-soft: #f3e3e3;
-  --color-brand-blush: #ead0d4;
-  --color-brand-rose: #c98091;
-
+  /* Luxury perfume house — Charcoal, Cream, Sand & Gold */
+  --color-ink: #1a1714;
+  --color-charcoal: #1a1714;
+  --color-charcoal-deep: #100e0c;
+  --color-cream: #fbf7f0;
+  --color-canvas: #fbf7f0;
   --color-paper: #ffffff;
-  --color-cream: #fbf7f2;
-  --color-mist: #f3e3e3;
-  --color-line: #e6d9d4;
-  --color-smoke: #6b555d;
-  --color-fog: #9a858b;
+  --color-sand: #e8dccb;
+  --color-sand-soft: #f5ede1;
+  --color-sand-line: #e5dbd0;
+  --color-gold: #c8912f;
+  --color-gold-deep: #8a5f14;
+  --color-star: #e0a325;
+  --color-muted: #6b5b4e;
+  --color-line: #e5dbd0;
 
-  /* Warm paper tones for editorial content pages */
-  --color-sand: #f0e3dc;
-  --color-sand-soft: #fbf7f2;
-  --color-sand-line: #dcc9c3;
+  /* Legacy aliases kept so existing components inherit the new identity */
+  --color-navy: #1a1714;
+  --color-navy-deep: #100e0c;
+  --color-navy-mid: #332c25;
+  --color-teal: #8a5f14;
+  --color-teal-deep: #6d4a0f;
+  --color-mint: #f5ede1;
+  --color-mint-soft: #faf5ed;
+  --color-fog: #6b5b4e;
+  --color-slate: #6b5b4e;
+  --color-bordeaux: #1a1714;
+  --color-rose: #8a5f14;
+  --color-champagne: #c8912f;
+  --color-blush: #f5ede1;
+  --color-ivory: #fbf7f0;
+  --color-cream-alt: #f7f1e8;
+  --color-brand: #8a5f14;
+  --color-brand-mid: #6d4a0f;
+  --color-brand-dark: #1a1714;
+  --color-brand-ink: #1a1714;
+  --color-brand-soft: #f5ede1;
+  --color-brand-blush: #e8dccb;
+  --color-brand-rose: #c8912f;
+  --color-mist: #f5ede1;
 }
 
 :root {
@@ -50,19 +63,19 @@ html {
 }
 
 body {
-  background-color: var(--color-ivory);
+  background-color: var(--color-cream);
   color: var(--color-ink);
   font-family: var(--font-jost), sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: var(--color-bordeaux);
-  color: var(--color-champagne);
+  background: var(--color-ink);
+  color: #fff;
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-champagne);
+  outline: 2px solid var(--color-gold-deep);
   outline-offset: 3px;
 }
 
@@ -70,12 +83,18 @@ body {
   font-family: var(--font-hind), sans-serif;
 }
 
+/* Small tracked uppercase label */
 .eyebrow {
-  font-size: 0.6875rem;
+  display: inline-block;
+  font-size: 0.625rem;
   font-weight: 600;
-  letter-spacing: 0.26em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--color-champagne);
+  color: var(--color-muted);
+}
+
+.eyebrow-light {
+  color: #e8dccb;
 }
 
 .gold-rule {
@@ -83,8 +102,8 @@ body {
   background: linear-gradient(
     90deg,
     transparent,
-    var(--color-champagne) 20%,
-    var(--color-champagne) 80%,
+    var(--color-gold) 20%,
+    var(--color-gold) 80%,
     transparent
   );
 }
@@ -92,30 +111,131 @@ body {
 .ornament::before,
 .ornament::after {
   content: "✦";
-  color: var(--color-champagne);
-  font-size: 0.7rem;
+  color: var(--color-gold);
+  font-size: 0.6rem;
   margin: 0 0.75rem;
 }
 
+/* Primary charcoal pill */
 .btn-gold {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
   border-radius: 9999px;
-  background: var(--color-champagne);
-  color: var(--color-bordeaux);
+  background: var(--color-ink);
+  color: #fff;
   font-weight: 600;
-  font-size: 0.75rem;
-  letter-spacing: 0.14em;
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  padding: 0.9rem 1.8rem;
+  padding: 0.875rem 1.75rem;
   transition: background-color 180ms ease, transform 180ms ease;
 }
 
 .btn-gold:hover {
-  background: #dcc08b;
+  background: var(--color-charcoal-deep);
   transform: translateY(-1px);
+}
+
+/* Outlined pill */
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid currentColor;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.875rem 1.75rem;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+/* Light pill for dark backgrounds */
+.btn-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  background: #fff;
+  color: var(--color-ink);
+  font-weight: 600;
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.875rem 1.75rem;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.btn-light:hover {
+  background: var(--color-sand);
+  transform: translateY(-1px);
+}
+
+/* Card surface */
+.sheet {
+  border: 1px solid var(--color-line);
+  border-radius: 0.75rem;
+  background: var(--color-paper);
+  box-shadow: 0 1px 2px rgb(26 23 20 / 0.04);
+}
+
+/* Charcoal insight bar with a gold icon disc */
+.insight-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  border-radius: 0.75rem;
+  background: var(--color-ink);
+  color: #fff;
+  padding: 1rem 1.25rem;
+}
+
+.insight-bar__icon {
+  display: inline-flex;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: var(--color-gold);
+  color: var(--color-ink);
+}
+
+/* Tabular data table with charcoal header rows */
+.data-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.data-table thead th {
+  background: var(--color-ink);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 0.625rem 0.875rem;
+  text-align: left;
+}
+
+.data-table tbody td {
+  padding: 0.625rem 0.875rem;
+  font-size: 0.875rem;
+  color: var(--color-ink);
+  border-top: 1px solid var(--color-line);
+}
+
+.data-table tbody tr:nth-child(even) td {
+  background: var(--color-sand-soft);
 }
 
 .swiper-slide {
@@ -133,9 +253,9 @@ body {
 
 .brand-pagination .pagination__link {
   --pagination-link-bg: var(--color-paper);
-  --pagination-link-fg: var(--color-smoke);
-  --pagination-link-bg-hover: var(--color-brand-soft);
-  --pagination-link-bg-pressed: var(--color-brand-blush);
+  --pagination-link-fg: var(--color-muted);
+  --pagination-link-bg-hover: var(--color-sand);
+  --pagination-link-bg-pressed: var(--color-sand);
   border: 1px solid var(--color-line);
   border-radius: 0.75rem;
   transition:
@@ -146,20 +266,20 @@ body {
 }
 
 .brand-pagination .pagination__link:not([data-active="true"]):hover:not(:disabled) {
-  --pagination-link-fg: var(--color-brand);
-  border-color: var(--color-brand);
+  --pagination-link-fg: var(--color-gold-deep);
+  border-color: var(--color-gold);
 }
 
 .brand-pagination .pagination__link[data-active="true"] {
-  --pagination-link-bg: var(--color-brand);
+  --pagination-link-bg: var(--color-ink);
   --pagination-link-fg: #fff;
-  --pagination-link-bg-hover: var(--color-brand-mid);
-  --pagination-link-bg-pressed: var(--color-brand-mid);
-  border-color: var(--color-brand);
+  --pagination-link-bg-hover: var(--color-charcoal-deep);
+  --pagination-link-bg-pressed: var(--color-charcoal-deep);
+  border-color: var(--color-ink);
 }
 
 .brand-pagination .pagination__link:focus-visible {
-  outline: 2px solid var(--color-brand);
+  outline: 2px solid var(--color-gold-deep);
   outline-offset: 2px;
 }
 

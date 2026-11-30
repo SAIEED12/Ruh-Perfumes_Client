@@ -1,60 +1,130 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import ProductCard from "@/components/products/ProductCard";
-import BrandArt from "@/components/BrandArt";
+import { AddToCartButton } from "@/components/cart/AddToCartButton";
+import { StarRating } from "@/components/reviews/StarRating";
+import { WishlistHeartButton } from "@/components/wishlist/WishlistHeartButton";
+import PlaceholderMedia from "@/components/PlaceholderMedia";
+import { productHref } from "@/lib/product-url";
+
+function ProductCard({ product }) {
+  const id = String(product?._id ?? product?.id ?? "");
+  const inStock = Number(product.stock ?? 1) > 0;
+  const image = product.image;
+
+  return (
+    <article className="group flex min-w-0 flex-col">
+      <div className="relative aspect-[4/5] w-full overflow-hidden rounded-lg bg-sand-soft">
+        {image ? (
+          <Image
+            src={image}
+            alt={product.name}
+            fill
+            unoptimized
+            sizes="(max-width: 640px) 50vw, 20vw"
+            className="object-cover transition-transform duration-300 group-hover:scale-105"
+          />
+        ) : (
+          <PlaceholderMedia variant="bottle" className="h-full w-full transition-transform duration-300 group-hover:scale-105" />
+        )}
+        <div className="absolute right-2 top-2 rounded-full bg-white/90 shadow-sm">
+          <WishlistHeartButton productId={id} name={product.name} />
+        </div>
+        {!inStock ? (
+          <span className="absolute left-2 top-2 rounded-full bg-ink px-2 py-1 text-[9px] font-semibold tracking-wide text-white uppercase">
+            Sold out
+          </span>
+        ) : null}
+      </div>
+
+      <div className="pt-3">
+        <p className="text-[10px] font-medium tracking-[0.14em] text-muted uppercase">
+          Eau de Parfum
+        </p>
+        <Link
+          href={productHref(product)}
+          className="mt-0.5 block truncate font-serif text-lg text-ink no-underline transition-colors hover:text-gold-deep"
+        >
+          {product.name}
+        </Link>
+        <p className="mt-0.5 text-sm font-semibold text-ink">
+          ৳{Number(product.price).toLocaleString()}
+        </p>
+        <div className="mt-1 flex items-center gap-1.5">
+          <StarRating value={Number(product.ratingAvg ?? 5)} size={11} />
+          <span className="text-[10px] text-muted">({Number(product.ratingCount ?? 0)})</span>
+        </div>
+        <div className="mt-3">
+          <AddToCartButton
+            productId={id}
+            slug={product.slug}
+            name={product.name}
+            price={product.price}
+            image={image || ""}
+            stock={Number(product.stock ?? 1)}
+            sizes={product.sizes}
+            outline
+          />
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function PlaceholderCard({ index }) {
+  return (
+    <article className="group flex min-w-0 flex-col">
+      <div className="relative aspect-[4/5] w-full overflow-hidden rounded-lg bg-sand-soft">
+        <PlaceholderMedia variant="bottle" className="h-full w-full transition-transform duration-300 group-hover:scale-105" />
+        <span className="absolute left-3 top-3 rounded-full border border-line bg-white/80 px-2 py-1 text-[9px] font-semibold tracking-[0.12em] text-muted uppercase">
+          Sneak peek
+        </span>
+      </div>
+      <div className="pt-3">
+        <p className="text-[10px] font-medium tracking-[0.14em] text-muted uppercase">Eau de Parfum</p>
+        <h3 className="mt-0.5 truncate font-serif text-lg text-ink">Signature No. {String(index + 1).padStart(2, "0")}</h3>
+        <p className="mt-0.5 text-sm font-semibold text-muted">Coming soon</p>
+        <div className="mt-3 rounded-full border border-line px-4 py-2 text-center text-[10px] font-semibold tracking-[0.12em] text-muted uppercase">
+          Arriving soon
+        </div>
+      </div>
+    </article>
+  );
+}
 
 export default function FeaturedProducts({ products = [] }) {
   const items = Array.isArray(products) ? [...products] : [];
   items.sort((a, b) => String(b?._id ?? "").localeCompare(String(a?._id ?? "")));
-  const visible = items.slice(0, 8);
+  const visible = items.slice(0, 5);
 
   return (
-    <section aria-label="Signature collection" className="w-full border-y border-line bg-sand-soft">
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24 lg:px-8">
+    <section aria-label="Signature collection" className="w-full bg-cream-alt py-14 sm:py-16">
+      <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="eyebrow">The signature collection</p>
-            <h2 className="mt-3 font-serif text-3xl text-bordeaux sm:text-4xl md:text-5xl">
-              Worn by those who remember
+            <p className="eyebrow">Bestsellers</p>
+            <h2 className="mt-2 font-serif text-3xl text-ink sm:text-4xl">
+              Our Most Loved Scents
             </h2>
-            <div className="gold-rule mt-5 w-24" />
           </div>
-          <Link href="/products" className="group inline-flex items-center gap-2 text-xs font-semibold tracking-[0.16em] text-bordeaux uppercase no-underline hover:text-rose">
-            Shop all fragrances
-            <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" />
+          <Link
+            href="/products"
+            className="group inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.12em] text-ink uppercase no-underline transition-colors hover:text-gold-deep"
+          >
+            View All Products
+            <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
           </Link>
         </div>
 
-        {visible.length > 0 ? (
-          <div className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
-            {visible.map((product) => (
-              <ProductCard key={product._id} product={product} showCategory />
-            ))}
-          </div>
-        ) : (
-          <div className="mt-10 grid items-center gap-6 rounded-sm border border-line bg-paper md:grid-cols-[1fr_1.2fr]">
-            <div className="relative h-56 overflow-hidden md:h-full md:min-h-72">
-              <BrandArt variant="floral" className="absolute inset-0 h-full w-full" alt="" />
-            </div>
-            <div className="p-6 sm:p-10">
-              <p className="font-bengali text-sm text-rose">সংগ্রহ আসছে</p>
-              <h3 className="mt-2 font-serif text-2xl text-bordeaux sm:text-3xl">
-                Our first bottles are being composed.
-              </h3>
-              <p className="mt-3 max-w-md text-sm leading-relaxed text-smoke">
-                The signature collection will appear here as soon as fragrances are
-                added. Until then, explore the scent families or speak with us about
-                a custom blend.
-              </p>
-              <div className="mt-6 flex flex-wrap gap-3">
-                <Link href="/categories" className="btn-gold">Explore scent families</Link>
-                <Link href="/contact" className="inline-flex items-center rounded-full border border-bordeaux px-5 py-2.5 text-xs font-semibold tracking-[0.14em] text-bordeaux uppercase no-underline transition-colors hover:bg-bordeaux hover:text-ivory">
-                  Ask about a blend
-                </Link>
-              </div>
-            </div>
-          </div>
-        )}
+        <div className="mt-9 grid grid-cols-2 gap-x-4 gap-y-9 sm:grid-cols-3 lg:grid-cols-5">
+          {visible.length > 0
+            ? visible.map((product) => (
+                <ProductCard key={String(product._id ?? product.id)} product={product} />
+              ))
+            : Array.from({ length: 5 }, (_, index) => (
+                <PlaceholderCard key={index} index={index} />
+              ))}
+        </div>
       </div>
     </section>
   );

@@ -35,7 +35,7 @@ const ProductGallery = ({ images = [], name }) => {
 
   if (shown.length === 0) {
     return (
-      <div className="relative aspect-[4/5] w-full rounded-[24px] border border-[#E5E5E5] bg-[#F5F5F5]" />
+      <div className="relative aspect-[4/5] w-full rounded-[24px] border border-line bg-canvas" />
     );
   }
 
@@ -46,7 +46,7 @@ const ProductGallery = ({ images = [], name }) => {
         <div
           ref={sliderRef}
           onScroll={handleScroll}
-          className="flex snap-x snap-mandatory overflow-x-auto rounded-[24px] border border-[#E5E5E5] bg-[#F5F5F5] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="flex snap-x snap-mandatory overflow-x-auto rounded-[24px] border border-line bg-canvas [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {shown.map((src, i) => (
             <div
@@ -92,7 +92,7 @@ const ProductGallery = ({ images = [], name }) => {
         style={{ maxWidth: "min(100%, calc((100vh - 16rem) * 0.8))" }}
       >
         <div
-          className="relative aspect-[4/5] w-full cursor-zoom-in overflow-hidden rounded-[24px] border border-[#E5E5E5] bg-[#F5F5F5]"
+          className="relative aspect-[4/5] w-full cursor-zoom-in overflow-hidden rounded-[24px] border border-line bg-canvas"
           onMouseMove={handleMouseMove}
           onMouseLeave={() => setZoom((z) => ({ ...z, on: false }))}
         >
@@ -121,7 +121,7 @@ const ProductGallery = ({ images = [], name }) => {
                 onClick={() => setActive(i)}
                 aria-label={`Show image ${i + 1}`}
                 aria-current={i === active}
-                className={`relative aspect-square overflow-hidden rounded-2xl bg-[#F5F5F5] transition-opacity focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
+                className={`relative aspect-square overflow-hidden rounded-2xl bg-canvas transition-opacity focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
                   i === active
                     ? "ring-2 ring-brand"
                     : "opacity-70 hover:opacity-100"

@@ -46,14 +46,14 @@ export default function Sidebar({ onNavigate, navSections = [], badge = "" }) {
                       aria-current={active ? "page" : undefined}
                       className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium no-underline transition-colors ${
                         active
-                          ? "bg-ink text-white"
-                          : "text-ink hover:bg-mist"
+                          ? "bg-navy text-white"
+                          : "text-navy hover:bg-mint"
                       }`}
                     >
                       <Icon
                         size={18}
                         strokeWidth={1.75}
-                        className={active ? "text-brand" : "text-fog"}
+                        className={active ? "text-champagne" : "text-fog"}
                       />
                       {item.label}
                     </Link>

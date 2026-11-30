@@ -1,11 +1,7 @@
 const dns = require("node:dns");
 dns.setServers(["8.8.8.8", "8.8.4.4"]);
 
-import {
-  Cormorant_Garamond,
-  Hind_Siliguri,
-  Jost,
-} from "next/font/google";
+import { Bodoni_Moda, Hind_Siliguri, Jost } from "next/font/google";
 import "./globals.css";
 import AnnouncementBar from "@/components/AnnouncementBar";
 import Navbar from "@/components/Navbar";
@@ -33,8 +29,8 @@ const META_PIXEL_SNIPPET = `
   fbq('track', 'PageView');
 `;
 
-const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
+const bodoni = Bodoni_Moda({
+  variable: "--font-bodoni",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
 });
@@ -69,9 +65,9 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${jost.variable} ${hind.variable} h-full antialiased`}
+      className={`${bodoni.variable} ${jost.variable} ${hind.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-ivory text-ink">
+      <body className="flex min-h-full flex-col bg-cream text-ink">
         {META_PIXEL_ID ? (
           <>
             {/* Meta Pixel base code — loads once for all routes; client-side

@@ -49,21 +49,21 @@ export function OrderCancelModal({ order, isOpen, onOpenChange }) {
         className="bg-black/40 backdrop-blur-sm"
       >
         <Modal.Container placement="auto">
-          <Modal.Dialog className="rounded-2xl border border-[#E5E5E5] bg-white shadow-xl shadow-black/10 sm:max-w-md">
-            <Modal.CloseTrigger className="rounded-full text-[#8A8A8A] transition-colors hover:bg-[#F5F5F5] hover:text-[#1A1A1A]" />
+          <Modal.Dialog className="rounded-2xl border border-line bg-white shadow-xl shadow-black/10 sm:max-w-md">
+            <Modal.CloseTrigger className="rounded-full text-fog transition-colors hover:bg-canvas hover:text-navy" />
 
-            <Modal.Header className="border-b border-[#E5E5E5] px-6 py-5">
+            <Modal.Header className="border-b border-line px-6 py-5">
               <div className="flex items-center gap-3">
                 <Modal.Icon className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand text-white">
                   <Ban className="size-5" strokeWidth={1.75} />
                 </Modal.Icon>
-                <Modal.Heading className="font-serif text-2xl text-[#1A1A1A]">
+                <Modal.Heading className="font-serif text-2xl text-navy">
                   Cancel order
                 </Modal.Heading>
               </div>
-              <p className="mt-2 text-sm leading-5 text-[#525252]">
+              <p className="mt-2 text-sm leading-5 text-slate">
                 Cancel order{" "}
-                <span className="font-semibold text-[#1A1A1A]">
+                <span className="font-semibold text-navy">
                   #{orderId.slice(-6).toUpperCase()}
                 </span>{" "}
                 for {order.customer?.name ?? "this customer"} (৳
@@ -72,16 +72,16 @@ export function OrderCancelModal({ order, isOpen, onOpenChange }) {
               </p>
             </Modal.Header>
 
-            <Modal.Footer className="border-t border-[#E5E5E5] bg-[#FAFAFA] px-6 py-4">
+            <Modal.Footer className="border-t border-line bg-canvas px-6 py-4">
               {error && (
-                <p className="mr-auto text-sm text-brand" role="alert">
+                <p className="mr-auto text-sm text-teal" role="alert">
                   {error}
                 </p>
               )}
               <Button
                 onPress={() => handleOpenChange(false)}
                 isDisabled={isPending}
-                className="cursor-pointer rounded-full border border-[#E5E5E5] bg-transparent px-4 py-2 text-xs font-semibold tracking-[0.12em] text-[#1A1A1A] transition-colors hover:border-brand hover:bg-brand-soft hover:text-brand disabled:cursor-not-allowed disabled:opacity-60"
+                className="cursor-pointer rounded-full border border-line bg-transparent px-4 py-2 text-xs font-semibold tracking-[0.12em] text-navy transition-colors hover:border-brand hover:bg-brand-soft hover:text-teal disabled:cursor-not-allowed disabled:opacity-60"
               >
                 KEEP ORDER
               </Button>

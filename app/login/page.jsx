@@ -55,11 +55,11 @@ function LoginForm() {
 
 
   return (
-    <div className="flex w-full flex-col bg-ivory lg:min-h-screen lg:flex-row">
+    <div className="flex w-full flex-col bg-canvas lg:min-h-screen lg:flex-row">
       {/* Editorial panel */}
       <div className="relative hidden w-1/2 overflow-hidden lg:block">
         <BrandArt variant="login" className="absolute inset-0 h-full w-full" alt="" />
-        <div className="absolute inset-0 bg-bordeaux/50" />
+        <div className="absolute inset-0 bg-navy/50" />
         <div className="relative flex h-full flex-col items-center justify-center p-12">
           <blockquote className="max-w-md text-center">
             <span className="mx-auto mb-5 block h-px w-12 bg-champagne" />
@@ -77,16 +77,16 @@ function LoginForm() {
       {/* Right form panel */}
       <div className="flex w-full flex-col justify-start px-6 py-12 sm:px-10 lg:w-1/2 lg:px-20">
         <div className="mx-auto w-full max-w-sm">
-          <h1 className="mt-8 font-serif text-3xl text-bordeaux lg:mt-0">
+          <h1 className="mt-8 font-serif text-3xl text-navy lg:mt-0">
             Welcome back
           </h1>
-          <p className="mt-2 text-sm text-smoke">Sign in to continue your collection.</p>
+          <p className="mt-2 text-sm text-slate">Sign in to continue your collection.</p>
 
           <form onSubmit={handleSubmit} className="mt-8 flex flex-col gap-5">
             <div>
               <label
                 htmlFor="email"
-                className="mb-1.5 block text-sm font-medium text-[#1A1A1A]"
+                className="mb-1.5 block text-sm font-medium text-navy"
               >
                 Email
               </label>
@@ -97,7 +97,7 @@ function LoginForm() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Enter your email"
-                className="w-full rounded-xl border border-line bg-paper px-4 py-3 text-sm text-ink placeholder:text-fog focus:border-rose focus:outline-none focus:ring-2 focus:ring-rose/20"
+                className="w-full rounded-xl border border-line bg-paper px-4 py-3 text-sm text-navy placeholder:text-fog focus:border-rose focus:outline-none focus:ring-2 focus:ring-rose/20"
               />
             </div>
 
@@ -105,7 +105,7 @@ function LoginForm() {
               <div className="mb-1.5 flex items-center justify-between">
                 <label
                   htmlFor="password"
-                  className="block text-sm font-medium text-ink"
+                  className="block text-sm font-medium text-navy"
                 >
                   Password
                 </label>
@@ -118,12 +118,12 @@ function LoginForm() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Enter your password"
-                className="w-full rounded-xl border border-line bg-paper px-4 py-3 text-sm text-ink placeholder:text-fog focus:border-rose focus:outline-none focus:ring-2 focus:ring-rose/20"
+                className="w-full rounded-xl border border-line bg-paper px-4 py-3 text-sm text-navy placeholder:text-fog focus:border-rose focus:outline-none focus:ring-2 focus:ring-rose/20"
               />
             </div>
 
             {error && (
-              <p className="text-sm text-rose" role="alert">
+              <p className="text-sm text-teal" role="alert">
                 {error}
               </p>
             )}
@@ -131,13 +131,13 @@ function LoginForm() {
             <button
               type="submit"
               disabled={loading}
-              className="mt-2 w-full cursor-pointer rounded-full bg-bordeaux py-3 text-sm font-semibold text-ivory transition-colors hover:bg-rose disabled:cursor-not-allowed disabled:opacity-60"
+              className="mt-2 w-full cursor-pointer rounded-full bg-navy py-3 text-sm font-semibold text-ivory transition-colors hover:bg-teal disabled:cursor-not-allowed disabled:opacity-60"
             >
               {loading ? "Logging in…" : "Log in"}
             </button>
           </form>
 
-          <p className="mt-8 text-center text-sm text-[#525252]">
+          <p className="mt-8 text-center text-sm text-slate">
             Don&apos;t have an account?{" "}
             <Link
               href="/signup"
@@ -159,7 +159,7 @@ export default function LoginPage() {
     <Suspense
       fallback={
         <main className="mx-auto flex min-h-screen w-full items-center justify-center px-4">
-          <p className="text-sm text-[#525252]">Loading login…</p>
+          <p className="text-sm text-slate">Loading login…</p>
         </main>
       }
     >
