@@ -12,6 +12,7 @@ import { SCENT_FAMILIES } from "@/lib/scent-families";
 import { ArrowRight, Search, UserRound } from "lucide-react";
 
 const NAV_LINKS = [
+  { href: "/", label: "Home" },
   { href: "/products", label: "Shop" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
@@ -114,7 +115,7 @@ export default function Navbar() {
   return (
     <>
       <nav className="sticky top-0 z-40 w-full border-b border-line bg-white/95 backdrop-blur-md">
-        <header className="relative mx-auto flex h-[76px] max-w-[1320px] items-center gap-6 px-4 sm:px-6">
+        <header className="relative mx-auto flex h-[76px] max-w-[1320px] items-center gap-2 px-4 sm:gap-6 sm:px-6">
           <button
             type="button"
             className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full text-ink transition-colors hover:bg-sand lg:hidden"
@@ -132,7 +133,7 @@ export default function Navbar() {
           </Link>
 
           <div className="hidden flex-1 items-center justify-center gap-7 lg:flex">
-            {NAV_LINKS.slice(0, 1).map((item) => (
+            {NAV_LINKS.slice(0, 2).map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
@@ -175,7 +176,7 @@ export default function Navbar() {
                 </div>
               ) : null}
             </div>
-            {NAV_LINKS.slice(1).map((item) => (
+            {NAV_LINKS.slice(2).map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
@@ -211,12 +212,12 @@ export default function Navbar() {
               href={user ? dashboardHref : "/login"}
               aria-label={user ? "Your account" : "Sign in"}
               title={user ? "Your account" : "Sign in"}
-              className="hidden h-10 w-10 items-center justify-center rounded-full text-ink no-underline transition-colors hover:bg-sand hover:text-gold-deep sm:flex"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full text-ink no-underline transition-colors hover:bg-sand hover:text-gold-deep"
             >
               <UserRound size={19} strokeWidth={1.6} />
             </Link>
             <CartDrawer compact />
-            <Link href="/products" className="btn-gold hidden !px-5 !py-2.5 sm:inline-flex">
+            <Link href="/products" className="btn-gold !hidden !px-5 !py-2.5 sm:!inline-flex">
               Shop Now <ArrowRight size={13} />
             </Link>
           </div>
@@ -258,10 +259,14 @@ export default function Navbar() {
                 </div>
               )}
             </div>
+            <div className="border-b border-line px-5 py-4">
+              <Link href="/products" onClick={() => setIsMenuOpen(false)} className="btn-gold !w-full !py-2.5">
+                Shop Now <ArrowRight size={13} />
+              </Link>
+            </div>
             <div className="flex-1 overflow-y-auto px-5 py-4">
               <h3 className="pb-3 text-[11px] font-semibold tracking-[0.2em] text-gold-deep uppercase">Explore</h3>
               <ul className="space-y-1">
-                <li><Link href="/" onClick={() => setIsMenuOpen(false)} className="block py-2 text-sm text-ink no-underline hover:text-gold-deep">Home</Link></li>
                 {NAV_LINKS.map((item) => (
                   <li key={item.href}>
                     <Link href={item.href} onClick={() => setIsMenuOpen(false)} className="block py-2 text-sm text-ink no-underline hover:text-gold-deep">{item.label}</Link>
