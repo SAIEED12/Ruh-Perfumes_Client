@@ -21,7 +21,7 @@ export function CartDrawer({ compact = false }) {
         <Button
           variant="ghost"
           aria-label={`Open cart, ${count} items`}
-          className="flex h-auto min-w-0 items-center gap-1 rounded-full border border-ink px-3 py-2 text-navy hover:bg-ink hover:text-white"
+          className="flex h-10 min-w-0 items-center gap-1.5 rounded-full border border-ink px-2.5 text-ink transition-colors hover:bg-ink hover:text-white"
         >
           <ShoppingBag size={18} strokeWidth={1.75} />
           <span className="flex h-5 w-5 items-center justify-center rounded-full bg-black text-[11px] font-bold text-white">

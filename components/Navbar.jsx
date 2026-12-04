@@ -9,7 +9,7 @@ import { CartDrawer } from "@/components/cart/Drawer";
 import { ProductSearchInput } from "@/components/products/ProductSearchInput";
 import Logo from "@/components/Logo";
 import { SCENT_FAMILIES } from "@/lib/scent-families";
-import { ArrowRight, UserRound } from "lucide-react";
+import { ArrowRight, Search, UserRound } from "lucide-react";
 
 const NAV_LINKS = [
   { href: "/products", label: "Shop" },
@@ -27,7 +27,10 @@ export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isSigningOut, setIsSigningOut] = useState(false);
   const [openFamilies, setOpenFamilies] = useState(false);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
   const familiesRef = useRef(null);
+  const searchRef = useRef(null);
+  const searchButtonRef = useRef(null);
 
   const isActive = (href) =>
     href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
@@ -52,6 +55,27 @@ export default function Navbar() {
       document.removeEventListener("keydown", onKeyDown);
     };
   }, [openFamilies]);
+
+  useEffect(() => {
+    if (!isSearchOpen) return;
+    const container = searchRef.current;
+    container?.querySelector("input")?.focus();
+    const onPointerDown = (event) => {
+      if (!container?.contains(event.target)) setIsSearchOpen(false);
+    };
+    const onKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setIsSearchOpen(false);
+        requestAnimationFrame(() => searchButtonRef.current?.focus());
+      }
+    };
+    document.addEventListener("mousedown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [isSearchOpen]);
 
   useEffect(() => {
     if (!isMenuOpen) return;
@@ -164,20 +188,34 @@ export default function Navbar() {
           </div>
 
           <div className="ml-auto flex items-center gap-2 sm:gap-3">
-            <div className="hidden w-40 xl:block">
-              <Suspense>
-                <ProductSearchInput className="mb-0" placeholder="Search…" />
-              </Suspense>
+            <div className="hidden xl:flex" ref={searchRef}>
+              <button
+                type="button"
+                ref={searchButtonRef}
+                aria-label="Search"
+                aria-expanded={isSearchOpen}
+                onClick={() => setIsSearchOpen(true)}
+                className={`h-10 w-10 cursor-pointer items-center justify-center rounded-full text-ink transition-colors hover:bg-sand hover:text-gold-deep ${isSearchOpen ? "hidden" : "inline-flex"}`}
+              >
+                <Search size={19} strokeWidth={1.7} />
+              </button>
+              {isSearchOpen ? (
+                <div className="w-56">
+                  <Suspense>
+                    <ProductSearchInput className="mb-0" placeholder="Search…" />
+                  </Suspense>
+                </div>
+              ) : null}
             </div>
             <Link
               href={user ? dashboardHref : "/login"}
               aria-label={user ? "Your account" : "Sign in"}
-              className="hidden items-center gap-2 text-[11px] font-medium tracking-[0.12em] text-ink uppercase no-underline transition-colors hover:text-gold-deep sm:flex"
+              title={user ? "Your account" : "Sign in"}
+              className="hidden h-10 w-10 items-center justify-center rounded-full text-ink no-underline transition-colors hover:bg-sand hover:text-gold-deep sm:flex"
             >
-              <UserRound size={17} strokeWidth={1.6} />
-              <span className="hidden xl:inline">{user ? "Account" : "Sign in"}</span>
+              <UserRound size={19} strokeWidth={1.6} />
             </Link>
-            <CartDrawer />
+            <CartDrawer compact />
             <Link href="/products" className="btn-gold hidden !px-5 !py-2.5 sm:inline-flex">
               Shop Now <ArrowRight size={13} />
             </Link>
